@@ -1,6 +1,6 @@
 # 0000 — Framework version and package manager
 
-Status: **Proposed**, waiting for the owner's decision (raised in FP-0.1).
+Status: **Accepted** (owner, 2026-12-14).
 
 ## Context
 
@@ -30,4 +30,8 @@ The repository was created with create-next-app and already has:
 
 ## Decision
 
-Pending.
+Option 1: keep **Next.js 16.5.1 with npm**. Do not downgrade, and do not install pnpm.
+
+- Run `npm run X` wherever the spec or tasks say `pnpm X`.
+- Use `src/proxy.ts` instead of `middleware.ts`.
+- Use `use cache` + `cacheLife` instead of `revalidate` exports and fetch `revalidate`.

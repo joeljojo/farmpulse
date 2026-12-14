@@ -1,17 +1,18 @@
 # CLAUDE.md — FarmPulse
 
 ## What this repo is
-FarmPulse is a free, PUBLIC Next.js 15 app (no user accounts). A visitor chooses a location and gets weather-based
+FarmPulse is a free, PUBLIC Next.js 16 app (no user accounts). A visitor chooses a location and gets weather-based
 farm advice (Plant / Irrigate / Spray / Harvest), warnings, forecast, season vs normal, a Kenya county rain map,
 crop fit, market prices and an AI Q&A. Next.js is the frontend AND backend. Firestore (Firebase Spark plan) is a
 server-only cache. Hosting: Vercel Hobby. Spec: docs/spec.pdf. Mockups: docs/mockups/. Tasks: docs/tasks/P*.md.
 
 ## Commands
-pnpm i
-pnpm dev                  # uses the Firestore emulator
-pnpm emulators            # Firestore emulator
-pnpm lint && pnpm typecheck && pnpm test     # must pass before every commit
-pnpm e2e                  # Playwright (+ axe)
+Package manager: npm (ADR 0000). Where the spec or tasks say `pnpm X`, run `npm run X`.
+npm install
+npm run dev                   # uses the Firestore emulator
+npm run emulators             # Firestore emulator (added in FP-0.3)
+npm run lint && npm run typecheck && npm test   # must pass before every commit
+npm run e2e                   # Playwright (+ axe)
 
 ## Where things live
 src/lib/advice/rules.config.ts   all advice thresholds (single source of truth; About page reads it too)
@@ -28,7 +29,7 @@ src/lib/integrations/            open-meteo, hdx, gemini adapters
 6. Cache first: weather 3 h per grid cell, normals forever, market prices daily, area map daily.
 7. Charts: one message per chart, same unit per chart, no dual axes, plain-language caption, table view,
    words + icons not colour alone, direction-aware "best", county data on the real Kenya map. Follow spec section 1.7.
-8. All strings in messages/en.json AND messages/sw.json.
+8. English only (ADR 0002): all UI strings in messages/en.json. Ignore en/sw and Kiswahili mentions in the spec and tasks.
 9. Design tokens only (CSS variables); respect the 60/30/10 colour roles in spec section 1.8.
 10. Stay on free tiers: no paid services, no billing changes, Vercel cron at most once a day.
 11. STOP and ask the owner before: adding a dependency that needs an account or billing, deleting data,
@@ -37,4 +38,4 @@ src/lib/integrations/            open-meteo, hdx, gemini adapters
 
 ## Definition of done
 - Lint, typecheck, unit and e2e tests green; axe clean; works at 390 px and 1440 px, light and dark
-- en + sw strings; captions and table views on charts; docs/ADR updated if a decision changed
+- UI strings in messages/en.json; captions and table views on charts; docs/ADR updated if a decision changed
