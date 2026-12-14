@@ -1,26 +1,247 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* Theme is set with data-theme="light|dark" on <html> (see src/components/theme). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+ * FarmPulse "Field & Harvest" tokens — spec section 1.8, values from docs/mockups.
+ *   60% main    Field Mist    → --background (page) and --card (large surfaces)
+ *   30% support Deep Leaf     → --secondary, --sidebar, --strong (headings, selected chips, data marks)
+ *   10% accent  Harvest Amber → --primary ("Use my location", active tab, highlights)
+ * Status and data colours sit outside the split.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Brand roles */
+  --field-mist: #f5f7f0;
+  --deep-leaf: #1f4d3a;
+  --harvest-amber: #e8a33d;
+
+  /* shadcn semantic tokens */
+  --background: var(--field-mist);
+  --foreground: #18241d;
+  --card: #ffffff;
+  --card-foreground: #18241d;
+  --popover: #ffffff;
+  --popover-foreground: #18241d;
+  --primary: var(--harvest-amber);
+  --primary-foreground: #1b1b1b;
+  --secondary: var(--deep-leaf);
+  --secondary-foreground: #e6efe9;
+  --muted: #edf2e9;
+  --muted-foreground: #5b6a61;
+  --accent: #f8faf5;
+  --accent-foreground: #18241d;
+  --destructive: #b42318;
+  --border: #e2e8de;
+  --input: #c9d3c4;
+  /* Focus ring uses Deep Leaf: Amber on Field Mist is below 3:1 for a focus indicator. */
+  --ring: var(--deep-leaf);
+  --radius: 0.5rem;
+
+  /* Sidebar / navigation (30% support) */
+  --sidebar: var(--deep-leaf);
+  --sidebar-foreground: #e6efe9;
+  --sidebar-primary: var(--harvest-amber);
+  --sidebar-primary-foreground: #1b1b1b;
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: var(--harvest-amber);
+
+  /* Extra roles from the mockup */
+  --strong: var(--deep-leaf);
+  --link: var(--deep-leaf);
+  --accent-soft: #fdf3e3;
+  --chip: #edf2e9;
+  --ink-3: #b9c4bc; /* decorative only — not for text */
+
+  /* Status: always shown with a word and an icon as well (spec 1.7) */
+  --good: #2f7d3a;
+  --good-bg: #e4f2e5;
+  /* Good text on tinted surfaces: #2F7D3A on --good-bg is 4.2:1, below WCAG AA (ADR 0003). */
+  --good-ink: #2b7636;
+  --warn: #9a5b00;
+  --warn-bg: #fcefd9;
+  --danger: #b42318;
+  --danger-bg: #fce4e2;
+  --info: #1f5e99;
+  --info-bg: #e1edf8;
+
+  /* Data: rain is always blue */
+  --rain: #2e7dbf;
+  --rain-heavy: #174f7f;
+  --temp: #c2410c;
+
+  /* County rain map ramp, light → heavy */
+  --ramp-1: #eef4fa;
+  --ramp-2: #cfe1f2;
+  --ramp-3: #9dc3e6;
+  --ramp-4: #5e9cd3;
+  --ramp-5: #2e73b5;
+  --ramp-6: #164f86;
+
+  --chart-1: var(--rain);
+  --chart-2: var(--rain-heavy);
+  --chart-3: var(--temp);
+  --chart-4: var(--good);
+  --chart-5: var(--warn);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --field-mist: #0f1a14;
+  --deep-leaf: #0b140f;
+  --harvest-amber: #f0b350;
+
+  --background: var(--field-mist);
+  --foreground: #e8efea;
+  --card: #16231c;
+  --card-foreground: #e8efea;
+  --popover: #16231c;
+  --popover-foreground: #e8efea;
+  --primary: var(--harvest-amber);
+  --primary-foreground: #1b1b1b;
+  --secondary: #1e2e25;
+  --secondary-foreground: #e8efea;
+  --muted: #1e2e25;
+  --muted-foreground: #93a69a;
+  --accent: #1a2921;
+  --accent-foreground: #e8efea;
+  --destructive: #f2766b;
+  --border: #24352b;
+  --input: #3a4d42;
+  --ring: #6fb58c;
+
+  --sidebar: var(--deep-leaf);
+  --sidebar-foreground: #cfe0d5;
+  --sidebar-primary: var(--harvest-amber);
+  --sidebar-primary-foreground: #1b1b1b;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: var(--harvest-amber);
+
+  --strong: #6fb58c;
+  --link: #f0b350;
+  --accent-soft: #2b2416;
+  --chip: #1e2e25;
+  --ink-3: #4a5a50;
+
+  --good: #5cc06b;
+  --good-bg: #183222;
+  --good-ink: var(--good);
+  --warn: #f0b350;
+  --warn-bg: #33270f;
+  --danger: #f2766b;
+  --danger-bg: #3a1a17;
+  --info: #6aaee8;
+  --info-bg: #15283a;
+
+  --rain: #4c9be0;
+  --rain-heavy: #8cc2f0;
+  --temp: #f08a4b;
 }
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --font-heading: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-strong: var(--strong);
+  --color-link: var(--link);
+  --color-accent-soft: var(--accent-soft);
+  --color-chip: var(--chip);
+  --color-ink-3: var(--ink-3);
+
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-good-ink: var(--good-ink);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --color-rain: var(--rain);
+  --color-rain-heavy: var(--rain-heavy);
+  --color-temp: var(--temp);
+  --color-ramp-1: var(--ramp-1);
+  --color-ramp-2: var(--ramp-2);
+  --color-ramp-3: var(--ramp-3);
+  --color-ramp-4: var(--ramp-4);
+  --color-ramp-5: var(--ramp-5);
+  --color-ramp-6: var(--ramp-6);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+    font-size: 14px; /* mockup base size */
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
