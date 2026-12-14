@@ -22,6 +22,7 @@ src/lib/integrations/            open-meteo, hdx, gemini adapters
 
 ## Rules you must follow
 1. One task step at a time from docs/tasks. Run its "Done when" check, then commit (Conventional Commits).
+   Never add Co-Authored-By (or other AI attribution) trailers to commit messages or PR descriptions.
 2. TypeScript strict; validate all inputs and API responses with Zod (src/lib/schemas).
 3. No accounts, no auth, no personal data. Never store raw IP addresses. Round the location to 0.1° in the browser; never send or store exact coordinates.
 4. Firestore is server-only: rules deny all client access. Use the Admin SDK in route handlers / server components.
