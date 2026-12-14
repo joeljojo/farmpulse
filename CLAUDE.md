@@ -9,10 +9,11 @@ server-only cache. Hosting: Vercel Hobby. Spec: docs/spec.pdf. Mockups: docs/moc
 ## Commands
 Package manager: npm (ADR 0000). Where the spec or tasks say `pnpm X`, run `npm run X`.
 npm install
-npm run dev                   # uses the Firestore emulator
-npm run emulators             # Firestore emulator (added in FP-0.3)
+npm run emulators             # Firestore emulator on 127.0.0.1:8080 (needs Java 21+), project demo-farmpulse
+npm run dev                   # uses the emulator outside production, even if .env.local has real keys
 npm run lint && npm run typecheck && npm test   # must pass before every commit
-npm run e2e                   # Playwright (+ axe)
+npm run test:emulator         # starts the emulator, runs tests/**/*.emulator.test.ts, stops it
+npm run e2e                   # Playwright (+ axe), dev server on port 3100
 
 ## Where things live
 src/lib/advice/rules.config.ts   all advice thresholds (single source of truth; About page reads it too)
