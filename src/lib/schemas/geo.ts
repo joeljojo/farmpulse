@@ -60,6 +60,34 @@ export const coordinatesSchema = z.object({
   lon: z.number().min(-180).max(180),
 });
 
+const coordinateParam = z
+  .string()
+  .trim()
+  .regex(/^-?\d{1,3}(\.\d{1,6})?$/)
+  .transform(Number);
+
+/** GET /api/locate?lat=&lon= query (spec 2.8). Strings, as they come from the URL. */
+export const locateQuerySchema = z.object({
+  lat: coordinateParam.pipe(z.number().min(-90).max(90)),
+  lon: coordinateParam.pipe(z.number().min(-180).max(180)),
+});
+
+const areaRefSchema = z.object({ pcode: z.string(), name: z.string(), slug: z.string() });
+
+export const locationSchema = z.object({
+  lat: z.number(),
+  lon: z.number(),
+  cellId: z.string(),
+  county: areaRefSchema,
+  subcounty: areaRefSchema,
+  match: z.enum(["inside", "nearest"]),
+});
+
+/** GET /api/locate answer: null when the point is not in Kenya (ADR 0004). */
+export const locateResponseSchema = z.object({ location: locationSchema.nullable() });
+export type LocatedArea = z.infer<typeof locationSchema>;
+export type LocateResponse = z.infer<typeof locateResponseSchema>;
+
 export type Polygonal = z.infer<typeof polygonal>;
 export type CountyBoundaries = z.infer<typeof countyBoundariesSchema>;
 export type SubcountyBoundaries = z.infer<typeof subcountyBoundariesSchema>;

@@ -99,5 +99,19 @@
     "error": "Search is not working right now. Try again, or use your location.",
     "count": "{count} places found. Use the up and down arrows to choose, then Enter.",
     "hint": "Type at least 2 letters."
+  },
+  "geo": {
+    "button": "Use my location",
+    "finding": "Finding your location…",
+    "permission": "Your browser will ask to share your location. It is rounded to about 10 km on this device before it is sent, and it is never stored.",
+    "denied": "Location is turned off for this site. Search for your area below, or allow location in your browser settings and try again.",
+    "unavailable": "Your location could not be found right now. Check that location is switched on, or search for your area.",
+    "timeout": "Finding your location took too long. Try again, or search for your area.",
+    "unsupported": "This browser cannot share your location. Search for your area instead.",
+    "outside": "That location is outside Kenya. FarmPulse covers Kenya only, so search for an area in Kenya.",
+    "failed": "We could not look up your area just now. Try again, or search for your area."
+  },
+  "home": {
+    "or": "or"
   }
 }
