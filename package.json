@@ -18,6 +18,10 @@
     "geo:build": "node scripts/geo/build-boundaries.mjs"
   },
   "dependencies": {
+    "@turf/boolean-point-in-polygon": "^7.5.1",
+    "@turf/distance": "^7.5.1",
+    "@turf/helpers": "^7.5.1",
+    "@turf/point-to-polygon-distance": "^7.5.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "firebase-admin": "^14.6.0",

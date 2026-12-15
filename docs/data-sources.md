@@ -24,8 +24,8 @@ CC BY-IGO 3.0. Simplified." Each file in `public/geo` carries the same text in a
 |---|---|---|
 | `ken-counties.geojson` | 47 counties: `pcode`, `name`, `slug` | 108 KB |
 | `ken-subcounties.geojson` | 290 sub-counties: `pcode`, `name`, `slug`, `countyPcode`, `county`, `countySlug` | 275 KB |
-| `ken-areas.json` | Index of the same counties and sub-counties with a label point (`lat`, `lon`) each | 47 KB |
-| | **Total** (budget 600 KB) | **429 KB** |
+| `ken-areas.json` | Index of the same counties and sub-counties with a label point (`lat`, `lon`) each, plus a coarse Ilemi Triangle outline (`fallbackRegions`) | 48 KB |
+| | **Total** (budget 600 KB) | **430 KB** |
 
 ### How the files were made
 
@@ -34,8 +34,9 @@ Rebuild with `npm run geo:build -- <dir>`, where `<dir>` holds the unzipped `ken
 mapshaper to:
 
 1. **Drop the Ilemi Triangle.** The admin1 file has 48 features: the 47 counties and the disputed Ilemi Triangle
-   (pcode `XIT`, one admin2 feature). The spec counts 47 counties, so it is left out. A point there gets no
-   polygon match and falls back to the nearest label point (Turkana) in FP-1.2.
+   (pcode `XIT`, one admin2 feature). The spec counts 47 counties, so it is not drawn or named as an area. Its
+   outline is kept, coarsely, in `ken-areas.json` (`fallbackRegions`) so that locate (FP-1.2) treats a point
+   there as in Kenya and gives it the nearest sub-county label point, which is in Turkana. See ADR 0004.
 2. **Simplify** with weighted Visvalingam, keeping 6 % of removable vertices for counties and 5 % for
    sub-counties, with `keep-shapes` so small areas and islands survive, then `-clean`.
 3. **Round coordinates to 0.001°** (about 110 m). Visitors are rounded to 0.1° (about 11 km), so this costs nothing.

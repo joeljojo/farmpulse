@@ -25,17 +25,21 @@ export const subcountyPointSchema = z.object({
   lon,
 });
 
+const position = z.tuple([z.number(), z.number()]);
+const ring = z.array(position).min(4);
+const polygonal = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("Polygon"), coordinates: z.array(ring).min(1) }),
+  z.object({ type: z.literal("MultiPolygon"), coordinates: z.array(z.array(ring).min(1)).min(1) }),
+]);
+
 /** public/geo/ken-areas.json: names, URL slugs and a label point inside each area. */
 export const areaIndexSchema = z.object({
   attribution: z.string().min(1),
   source: z.object({ dataset: z.string(), url: z.url(), provider: z.string(), licence: z.string() }),
   counties: z.array(countyPointSchema),
   subcounties: z.array(subcountyPointSchema),
-});
-
-const polygonal = z.object({
-  type: z.enum(["Polygon", "MultiPolygon"]),
-  coordinates: z.array(z.unknown()).min(1),
+  /** Land treated as Kenya by locate but not shown as an area (the Ilemi Triangle). */
+  fallbackRegions: z.array(z.object({ name: z.string(), geometry: polygonal })),
 });
 
 const featureCollection = <P extends z.ZodType>(properties: P) =>
@@ -50,6 +54,15 @@ export const countyBoundariesSchema = featureCollection(countyPointSchema.omit({
 /** public/geo/ken-subcounties.geojson */
 export const subcountyBoundariesSchema = featureCollection(subcountyPointSchema.omit({ lat: true, lon: true }));
 
+/** A visitor's coordinates as they arrive at the server (already rounded in the browser, rounded again here). */
+export const coordinatesSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+});
+
+export type Polygonal = z.infer<typeof polygonal>;
+export type CountyBoundaries = z.infer<typeof countyBoundariesSchema>;
+export type SubcountyBoundaries = z.infer<typeof subcountyBoundariesSchema>;
 export type CountyPoint = z.infer<typeof countyPointSchema>;
 export type SubcountyPoint = z.infer<typeof subcountyPointSchema>;
 export type AreaIndex = z.infer<typeof areaIndexSchema>;

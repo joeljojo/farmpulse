@@ -38,7 +38,7 @@ const round3 = (n) => Math.round(n * 1000) / 1000;
 function slugify(name) {
   return name
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/['’]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -97,11 +97,20 @@ const featureCollection = (fc, props) => ({
     .sort((a, b) => byPcode(a.properties, b.properties)),
 });
 
+// The Ilemi Triangle is not drawn or named as an area, but locate (FP-1.2) still treats a point there as in
+// Kenya and gives it the nearest sub-county. A coarse outline is enough for that.
+const ilemi = await run(
+  `-i admin1.json -filter "adm1_pcode === 'XIT'" -simplify visvalingam weighted 5% keep-shapes ` +
+    `-o out.json format=geojson precision=0.01`,
+  raw,
+);
+
 const areas = {
   attribution: ATTRIBUTION,
   source: SOURCE,
   counties: countyPoints.map((p) => ({ ...countyProps(p), lat: p.lat, lon: p.lon })).sort(byPcode),
   subcounties: subcountyPoints.map((p) => ({ ...subcountyProps(p), lat: p.lat, lon: p.lon })).sort(byPcode),
+  fallbackRegions: ilemi.features.map((f) => ({ name: f.properties.adm1_name, geometry: f.geometry })),
 };
 
 // Guard the invariants the app relies on.
