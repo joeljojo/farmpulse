@@ -1,3 +1,9 @@
+# FarmPulse
+
+[![CI](https://github.com/joeljojo/farmpulse/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/joeljojo/farmpulse/actions/workflows/ci.yml)
+
+Free weather-based farm advice for any farm in Kenya. Spec: `docs/spec.pdf`.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
