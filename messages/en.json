@@ -103,7 +103,6 @@
   "geo": {
     "button": "Use my location",
     "finding": "Finding your location…",
-    "permission": "Your browser will ask to share your location. It is rounded to about 10 km on this device before it is sent, and it is never stored.",
     "denied": "Location is turned off for this site. Search for your area below, or allow location in your browser settings and try again.",
     "unavailable": "Your location could not be found right now. Check that location is switched on, or search for your area.",
     "timeout": "Finding your location took too long. Try again, or search for your area.",
@@ -112,6 +111,52 @@
     "failed": "We could not look up your area just now. Try again, or search for your area."
   },
   "home": {
-    "or": "or"
+    "or": "or",
+    "pill": "Free · no sign-up",
+    "title": "Weather advice for your farm, in one tap.",
+    "lead": "Tell us where your farm is. FarmPulse reads the forecast for that exact area and tells you, in plain words, whether this is a good week to plant, irrigate, spray or harvest.",
+    "privacy": "Your location stays on your device. It is rounded to about 10 km on this device before it is sent, and it is never stored.",
+    "continue": "Continue with {area}",
+    "continueHint": "Your last area",
+    "forget": "Forget this area",
+    "popular": "Popular areas:",
+    "popularLabel": "Popular areas",
+    "features": {
+      "title": "What you get",
+      "today": {
+        "title": "Today at a glance",
+        "body": "Rain chance, heat and wind for your area, with a one-line verdict."
+      },
+      "jobs": {
+        "title": "Plant · Irrigate · Spray · Harvest",
+        "body": "Good, Caution or Avoid for each farm job this week, with the reason."
+      },
+      "season": {
+        "title": "This season vs a normal year",
+        "body": "See if the rains are on track compared with the last 30 years."
+      },
+      "market": {
+        "title": "Market prices nearby",
+        "body": "Monthly prices at the nearest market, with up or down arrows."
+      }
+    },
+    "footer": "Weather and place search: Open-Meteo (CC BY 4.0) · Prices: WFP via HDX · Boundaries: IEBC via OCHA, HDX (CC BY-IGO 3.0) · Advice is guidance only."
+  },
+  "area": {
+    "title": "Farm advice for {subcounty}",
+    "subtitle": "{county} County · around {lat}, {lon}",
+    "metaTitle": "{subcounty}, {county} County",
+    "metaDescription": "Weather-based farm advice for {subcounty}, {county} County: when to plant, irrigate, spray and harvest.",
+    "change": "Change location",
+    "chip": "{subcounty} · {county} County",
+    "loading": "Loading your area…",
+    "comingTitle": "Advice for this area is on its way",
+    "comingBody": "The forecast, the Plant, Irrigate, Spray and Harvest advice and the warnings for this area will appear here.",
+    "shareHint": "This page link keeps your area: bookmark it or share it."
+  },
+  "notFound": {
+    "title": "We could not find that area",
+    "body": "The link may be mistyped or out of date. Choose your area again to get advice.",
+    "action": "Choose your area"
   }
 }

@@ -3,7 +3,7 @@
 // FP-1.4 "Use my location": browser geolocation, rounded to 0.1° on the device before anything is sent
 // (spec 2.3, CLAUDE.md rule 3), then GET /api/locate for the sub-county.
 import { LocateFixed, LoaderCircle, TriangleAlert } from "lucide-react";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { roundToGrid } from "@/lib/advice/grid";
 import { strings } from "@/lib/strings";
@@ -22,8 +22,14 @@ function currentPosition(): Promise<GeolocationPosition> {
   return new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, GEO_OPTIONS));
 }
 
-export function UseMyLocation({ onLocated }: { onLocated: (area: LocatedArea) => void }) {
-  const hintId = useId();
+export function UseMyLocation({
+  onLocated,
+  describedBy,
+}: {
+  onLocated: (area: LocatedArea) => void;
+  /** Id of the text that explains what happens to the location (shown before the browser asks). */
+  describedBy?: string;
+}) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
 
@@ -56,13 +62,10 @@ export function UseMyLocation({ onLocated }: { onLocated: (area: LocatedArea) =>
 
   return (
     <div className="flex flex-col gap-2">
-      <Button onClick={run} disabled={busy} aria-describedby={hintId} className="h-12 w-full gap-2 text-base font-semibold">
+      <Button onClick={run} disabled={busy} aria-describedby={describedBy} className="h-12 w-full gap-2 text-base font-semibold">
         {busy ? <LoaderCircle className="size-5 animate-spin" aria-hidden /> : <LocateFixed className="size-5" aria-hidden />}
         {busy ? strings.geo.finding : strings.geo.button}
       </Button>
-      <p id={hintId} className="text-sm text-muted-foreground">
-        {strings.geo.permission}
-      </p>
       <div role="alert">
         {problem && (
           <p className="flex items-start gap-2 rounded-lg bg-warn-bg p-3 text-sm text-warn">
