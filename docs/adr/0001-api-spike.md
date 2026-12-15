@@ -2,7 +2,7 @@
 
 Status: **Accepted** (D1 confirmed by the owner on 2026-12-15).
 Date: 2026-12-15. Scripts: `scripts/spike/*.ts` (run with `node --experimental-strip-types`).
-Fixtures: `src/lib/integrations/__fixtures__/`. Demo cell: Gatundu North (-1.0, 36.9).
+Fixtures: `src/lib/integrations/__fixtures__/`. Demo cell: Gatundu (-1.0, 36.9), which lies in Gatundu South; Gatundu North is (-0.9, 36.8) (ADR 0005).
 
 ## Confirmed (works as the spec says)
 

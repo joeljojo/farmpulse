@@ -32,6 +32,6 @@ Browser Geolocation with clear permission text; round coordinates on the client 
 
 ## FP-1.5 Home page and URL state
 
-Home page from the mockup; selected area becomes the URL (/advice/kiambu/gatundu-north?lat=-0.97&lon=36.9); last area remembered in localStorage.
+Home page from the mockup; selected area becomes the URL (/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8; see ADR 0005); last area remembered in localStorage.
 
 **Done when:** Reloading or sharing the URL restores the same area.

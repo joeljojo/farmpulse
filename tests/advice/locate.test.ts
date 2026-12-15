@@ -46,7 +46,7 @@ describe("locate: six known towns", () => {
     expect(loc?.subcounty.slug).toBe(subcounty);
   });
 
-  it("returns names and pcodes as well as slugs", async () => {
+  it("returns names and pcodes as well as slugs (ADR 0005 example point for Gatundu North)", async () => {
     expect(await locate(-0.9, 36.8)).toEqual({
       lat: -0.9,
       lon: 36.8,
