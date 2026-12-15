@@ -1,7 +1,6 @@
 # 0001 — API spike: confirmed parameters and differences from the spec
 
-Status: **Accepted**, except decision D1, which changes how soil wetness is measured and is **Proposed**
-until the owner confirms it.
+Status: **Accepted** (D1 confirmed by the owner on 2026-12-15).
 Date: 2026-12-15. Scripts: `scripts/spike/*.ts` (run with `node --experimental-strip-types`).
 Fixtures: `src/lib/integrations/__fixtures__/`. Demo cell: Gatundu North (-1.0, 36.9).
 
@@ -78,7 +77,7 @@ Units returned: temperatures °C, rain and ET₀ mm, wind km/h, `sunshine_durati
 
 ## Decisions
 
-- **D1 — Soil wetness uses 0–28 cm on both sides (Proposed).** Request `hourly=soil_moisture_0_to_7cm,soil_moisture_7_to_28cm`
+- **D1 — Soil wetness uses 0–28 cm on both sides (Accepted by the owner).** Request `hourly=soil_moisture_0_to_7cm,soil_moisture_7_to_28cm`
   from the forecast API instead of the four thin layers, and compare their thickness-weighted mean (7 : 21) with terciles of
   the archive's **daily** 0–7/7–28 cm means for 1991–2020. Reason: same layers and same source, shown identical over 39 days.
   This changes the FP-2.1 hourly variable list and the FP-3.4 wording ("0–27 cm weighted" → "0–28 cm weighted"). The

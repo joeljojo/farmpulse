@@ -20,7 +20,7 @@ getWeather(cellId): read weatherCells/{cellId}; if older than 3 h fetch, write, 
 
 ## FP-2.3 Normals
 
-openMeteo.archive(1991–2020) for the cell; compute per-day-of-season cumulative rain percentiles (25/50/75), rainy-day counts per month, soil-moisture terciles; store normals/{cellId} permanently.
+openMeteo.archive(1991–2020) for the cell; compute per-day-of-season cumulative rain percentiles (25/50/75), rainy-day counts per month, soil-moisture terciles (daily 0–7/7–28 cm means, 0–28 cm weighted, ADR 0001 D1); archive timeout 60 s (D2); store normals/{cellId} permanently.
 
 **Done when:** Unit test on a fixture produces sensible curves; second call is a cache hit.
 

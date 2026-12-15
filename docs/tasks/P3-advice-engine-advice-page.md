@@ -26,7 +26,7 @@ Heavy rain, dry spell, heat, cold, strong wind, fungal-disease risk thresholds f
 
 ## FP-3.4 Soil wetness
 
-Map forecast soil moisture (0–27 cm weighted) to Dry/Moist/Wet using the cell’s historical terciles.
+Map forecast soil moisture (0–28 cm: 0–7 and 7–28 cm layers weighted 7 : 21, ADR 0001 D1) to Dry/Moist/Wet using the cell’s historical terciles.
 
 **Done when:** Unit test with fixture terciles.
 
