@@ -1,0 +1,50 @@
+# Data sources
+
+Every external dataset FarmPulse uses, its licence, and the attribution it needs. The About page shows these
+attributions.
+
+## Kenya county and sub-county boundaries
+
+| | |
+|---|---|
+| Dataset | Kenya – Subnational Administrative Boundaries (COD-AB), admin1 (counties) and admin2 (sub-counties) |
+| Source | Independent Electoral and Boundaries Commission (IEBC), maintained by OCHA, published on HDX |
+| URL | https://data.humdata.org/dataset/cod-ab-ken (resource `ken_admin_boundaries.geojson.zip`) |
+| Licence | **Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO 3.0)**, http://creativecommons.org/licenses/by/3.0/igo/legalcode |
+| Boundaries valid from | 2019-10-31 (HDX dataset last modified 2026-12-08) |
+| Downloaded | 2026-12-15 |
+| Used for | County map (spec 1.7), point-in-polygon locate (FP-1.2), sub-county search (FP-1.3) |
+
+**Attribution to show:** "Boundaries: IEBC via OCHA, published on HDX (data.humdata.org/dataset/cod-ab-ken),
+CC BY-IGO 3.0. Simplified." Each file in `public/geo` carries the same text in a top-level `attribution` field.
+
+### What is in `public/geo`
+
+| File | Contents | Size |
+|---|---|---|
+| `ken-counties.geojson` | 47 counties: `pcode`, `name`, `slug` | 108 KB |
+| `ken-subcounties.geojson` | 290 sub-counties: `pcode`, `name`, `slug`, `countyPcode`, `county`, `countySlug` | 275 KB |
+| `ken-areas.json` | Index of the same counties and sub-counties with a label point (`lat`, `lon`) each | 47 KB |
+| | **Total** (budget 600 KB) | **429 KB** |
+
+### How the files were made
+
+Rebuild with `npm run geo:build -- <dir>`, where `<dir>` holds the unzipped `ken_admin1.geojson` and
+`ken_admin2.geojson`. The script, [scripts/geo/build-boundaries.mjs](../scripts/geo/build-boundaries.mjs), uses
+mapshaper to:
+
+1. **Drop the Ilemi Triangle.** The admin1 file has 48 features: the 47 counties and the disputed Ilemi Triangle
+   (pcode `XIT`, one admin2 feature). The spec counts 47 counties, so it is left out. A point there gets no
+   polygon match and falls back to the nearest label point (Turkana) in FP-1.2.
+2. **Simplify** with weighted Visvalingam, keeping 6 % of removable vertices for counties and 5 % for
+   sub-counties, with `keep-shapes` so small areas and islands survive, then `-clean`.
+3. **Round coordinates to 0.001°** (about 110 m). Visitors are rounded to 0.1° (about 11 km), so this costs nothing.
+4. **Keep only codes and names**, and add URL slugs (`Murang'a` → `muranga`, `Gatundu North` → `gatundu-north`).
+   Every `county/sub-county` path is unique.
+5. **Make label points** with mapshaper's `-points inner` on the full-detail shapes. The task calls these
+   "centroids". An inner point is used instead because it always lies inside the area, while a true centroid can
+   fall in the sea or a lake for coastal and lakeside areas such as Mombasa, Lamu and Kisumu.
+
+**Accuracy check (2026-12-15):** of the 4,742 points on the 0.1° grid that fall in Kenya, 50 (1 %) resolve to a
+neighbouring sub-county after simplification. All of them lie on a border. Keeping 8 % of vertices fixed only 12
+of them and added 110 KB, so 5 % was kept. All 337 label points lie inside their simplified polygon.

@@ -1,0 +1,11 @@
+Kenya county and sub-county boundaries (ken-counties.geojson, ken-subcounties.geojson, ken-areas.json)
+
+Source: Kenya - Subnational Administrative Boundaries (COD-AB), Independent Electoral and Boundaries
+Commission (IEBC), maintained by OCHA, published on the Humanitarian Data Exchange (HDX):
+https://data.humdata.org/dataset/cod-ab-ken
+
+Licence: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO 3.0)
+http://creativecommons.org/licenses/by/3.0/igo/legalcode
+
+Changes: simplified, coordinates rounded to 0.001 degrees, attributes reduced to codes and names,
+URL slugs and inner label points added, Ilemi Triangle removed. Details: docs/data-sources.md.

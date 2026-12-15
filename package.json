@@ -14,7 +14,8 @@
     "e2e": "playwright test",
     "test": "vitest run --project unit",
     "test:emulator": "firebase emulators:exec --only firestore --project demo-farmpulse \"vitest run --project emulator\"",
-    "emulators": "firebase emulators:start --only firestore --project demo-farmpulse"
+    "emulators": "firebase emulators:start --only firestore --project demo-farmpulse",
+    "geo:build": "node scripts/geo/build-boundaries.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -43,6 +44,7 @@
     "eslint-config-next": "16.5.1",
     "firebase": "^13.5.0",
     "firebase-tools": "^15.39.0",
+    "mapshaper": "^0.8.23",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"
