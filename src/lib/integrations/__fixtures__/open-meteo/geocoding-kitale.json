@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "id": 191220,
+      "name": "Kitale",
+      "latitude": 1.01572,
+      "longitude": 35.00622,
+      "elevation": 1900,
+      "feature_code": "PPLA",
+      "country_code": "KE",
+      "admin1_id": 179068,
+      "timezone": "Africa/Nairobi",
+      "population": 162174,
+      "country_id": 192950,
+      "country": "Kenya",
+      "admin1": "Trans Nzoia"
+    },
+    {
+      "id": 191221,
+      "name": "Kitale",
+      "latitude": 0.55529,
+      "longitude": 34.61261,
+      "elevation": 1468,
+      "feature_code": "PPL",
+      "country_code": "KE",
+      "admin1_id": 200066,
+      "timezone": "Africa/Nairobi",
+      "country_id": 192950,
+      "country": "Kenya",
+      "admin1": "Bungoma County"
+    },
+    {
+      "id": 6297312,
+      "name": "Kitale Airport",
+      "latitude": 0.97199,
+      "longitude": 34.95856,
+      "elevation": 1850,
+      "feature_code": "AIRP",
+      "country_code": "KE",
+      "admin1_id": 179068,
+      "timezone": "Africa/Nairobi",
+      "country_id": 192950,
+      "country": "Kenya",
+      "admin1": "Trans Nzoia"
+    }
+  ],
+  "generationtime_ms": 0.15950203
+}

@@ -1,0 +1,24 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "systemInstruction": {
+    "parts": [
+      {
+        "text": "You are FarmPulse, a farming assistant for Kenya. Answer in English in at most 120 words. Use only the weather context provided. Never give pesticide doses; suggest an extension officer for products."
+      }
+    ]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Context: Gatundu North, Kiambu. Crop: beans, just planted. Next 7 days rain 38 mm, mostly Thu–Fri; soil Moist.\nQuestion: Should I plant more beans this week?"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.3,
+    "maxOutputTokens": 600
+  }
+}
