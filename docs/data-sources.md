@@ -49,3 +49,17 @@ mapshaper to:
 **Accuracy check (2026-12-15):** of the 4,742 points on the 0.1° grid that fall in Kenya, 50 (1 %) resolve to a
 neighbouring sub-county after simplification. All of them lie on a border. Keeping 8 % of vertices fixed only 12
 of them and added 110 KB, so 5 % was kept. All 337 label points lie inside their simplified polygon.
+
+## Open-Meteo geocoding (town and village search)
+
+| | |
+|---|---|
+| API | `GET https://geocoding-api.open-meteo.com/v1/search?name=…&count=10&language=en&countryCode=KE` |
+| Data | GeoNames place names, served by Open-Meteo |
+| Licence | Open-Meteo data: **CC BY 4.0**, free for non-commercial use, no key. GeoNames: CC BY 4.0 |
+| Attribution to show | "Weather and place search: Open-Meteo (CC BY 4.0)" |
+| Used for | `GET /api/places` (FP-1.3), after the bundled sub-county matches |
+| Caching | 30 days per query (spec 2.5): `/api/places` answers with `s-maxage=30 days` so Vercel's CDN keeps it, and the adapter keeps up to 500 queries in memory. If geocoding fails, the answer has sub-counties only and is cached for 60 s |
+
+Each town's coordinates are rounded to the 0.1° grid and located with the bundled boundaries, so a town is shown
+with its sub-county ("Gatura · Gatanga, Murang'a County").

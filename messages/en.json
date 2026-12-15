@@ -54,9 +54,18 @@
       "badge": "Kiambu County",
       "cards": "Cards",
       "jobs": {
-        "plant": { "title": "Plant", "reason": "Season has started and the soil is moist. No long dry spell is forecast." },
-        "irrigate": { "title": "Irrigate", "reason": "Top up 12 mm. Rain covers 60% of what the crop will use this week." },
-        "spray": { "title": "Spray", "reason": "Wind is over 20 km/h or rain is due within 6 hours on every day." }
+        "plant": {
+          "title": "Plant",
+          "reason": "Season has started and the soil is moist. No long dry spell is forecast."
+        },
+        "irrigate": {
+          "title": "Irrigate",
+          "reason": "Top up 12 mm. Rain covers 60% of what the crop will use this week."
+        },
+        "spray": {
+          "title": "Spray",
+          "reason": "Wind is over 20 km/h or rain is due within 6 hours on every day."
+        }
       },
       "charts": "Charts",
       "rainChart": {
@@ -69,7 +78,26 @@
         "caption": "The soil is moist: wetter than usual for this time of year, but not waterlogged.",
         "source": "Open-Meteo soil moisture 0–27 cm vs 1991–2020 · this area"
       },
-      "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ]
     }
+  },
+  "search": {
+    "label": "Search for your area",
+    "placeholder": "Type a town, ward or sub-county… e.g. Gatundu, Kitale, Makueni",
+    "county": "{county} County",
+    "inSubcounty": "{subcounty}, {county} County",
+    "loading": "Searching…",
+    "noResults": "No places in Kenya match “{query}”. Try a nearby town or your sub-county.",
+    "error": "Search is not working right now. Try again, or use your location.",
+    "count": "{count} places found. Use the up and down arrows to choose, then Enter.",
+    "hint": "Type at least 2 letters."
   }
 }

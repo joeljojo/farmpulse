@@ -95,10 +95,42 @@ export function createLocator({ counties, subcounties, index }: Boundaries) {
   };
 }
 
+/**
+ * A grid cell for each sub-county that locates back to it: the label point rounded to 0.1°, or the nearest
+ * neighbouring cell inside the sub-county when rounding moves the point across a border. Sub-counties smaller
+ * than a cell (some in Nairobi) keep the rounded label point.
+ */
+export function createSubcountyCells(locateIn: ReturnType<typeof createLocator>, index: Boundaries["index"]) {
+  const cells = new Map<string, { lat: number; lon: number }>();
+  for (const s of index.subcounties) {
+    const base = { lat: roundToGrid(s.lat), lon: roundToGrid(s.lon) };
+    const candidates = [-1, 0, 1]
+      .flatMap((dy) => [-1, 0, 1].map((dx) => ({ lat: roundToGrid(base.lat + dy / 10), lon: roundToGrid(base.lon + dx / 10) })))
+      .sort((a, b) => distance([s.lon, s.lat], [a.lon, a.lat]) - distance([s.lon, s.lat], [b.lon, b.lat]));
+    const inside = candidates.find((c) => {
+      const loc = locateIn(c.lat, c.lon);
+      return loc?.match === "inside" && loc.subcounty.pcode === s.pcode;
+    });
+    cells.set(s.pcode, inside ?? base);
+  }
+  return cells;
+}
+
 let locator: ReturnType<typeof createLocator> | undefined;
+let subcountyCells: Map<string, { lat: number; lon: number }> | undefined;
 
 /** Locate a point using the bundled boundaries in public/geo (loaded once per server instance). */
 export async function locate(lat: number, lon: number): Promise<Location | null> {
   locator ??= createLocator(await loadBoundaries());
   return locator(lat, lon);
+}
+
+/** The grid cell used for a sub-county when the visitor picks it by name (search, links). */
+export async function subcountyCell(pcode: string): Promise<{ lat: number; lon: number } | undefined> {
+  if (!subcountyCells) {
+    const boundaries = await loadBoundaries();
+    locator ??= createLocator(boundaries);
+    subcountyCells = createSubcountyCells(locator, boundaries.index);
+  }
+  return subcountyCells.get(pcode);
 }
