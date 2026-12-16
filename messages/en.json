@@ -158,5 +158,10 @@
     "title": "We could not find that area",
     "body": "The link may be mistyped or out of date. Choose your area again to get advice.",
     "action": "Choose your area"
+  },
+  "rateLimit": {
+    "weather": "You have looked up the weather many times in the last hour. Please try again in {minutes} minutes.",
+    "ask": "You have asked 5 questions today, the daily limit. Please ask again tomorrow.",
+    "minute": "Please try again in a minute."
   }
 }

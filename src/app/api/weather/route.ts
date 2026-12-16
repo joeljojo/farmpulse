@@ -1,6 +1,9 @@
 // GET /api/weather?cell= — the cached forecast bundle for one 0.1° grid cell (spec 2.8, FP-2.2).
+// Rate-limited to 60 requests an hour per visitor (FP-2.4); answers the CDN already holds do not count.
 import { NextResponse, type NextRequest } from "next/server";
 import { parseCellId } from "@/lib/advice/grid";
+import { tooManyRequests } from "@/lib/api/too-many-requests";
+import { checkRateLimit, clientIp } from "@/lib/firebase/rate-limit";
 import { getWeather, WEATHER_MAX_AGE_MS } from "@/lib/weather/get-weather";
 
 export async function GET(request: NextRequest) {
@@ -8,6 +11,10 @@ export async function GET(request: NextRequest) {
   if (!parseCellId(cell)) {
     return NextResponse.json({ error: 'cell must be a grid cell id such as "-0.9_36.8"' }, { status: 400 });
   }
+
+  const limit = await checkRateLimit("weather", clientIp(request.headers));
+  if (!limit.ok) return tooManyRequests(limit, "weather");
+
   try {
     const { bundle, ageMs } = await getWeather(cell);
     // Let the CDN keep the answer for what is left of its 3 hours, at least a minute.
