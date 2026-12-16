@@ -67,3 +67,17 @@ of them and added 110 KB, so 5 % was kept. All 337 label points lie inside their
 
 Each town's coordinates are rounded to the 0.1° grid and located with the bundled boundaries, so a town is shown
 with its sub-county ("Gatura · Gatanga, Murang'a County").
+
+## Open-Meteo forecast (weather for a grid cell)
+
+| | |
+|---|---|
+| API | `GET https://api.open-meteo.com/v1/forecast` with the daily, hourly and current variables of spec 2.5, `past_days=7`, `forecast_days=16`, `timezone=Africa/Nairobi` |
+| Soil layers | `soil_moisture_0_to_7cm` and `soil_moisture_7_to_28cm`, weighted 7 : 21 to 0–28 cm, instead of the spec's four thin layers (ADR 0001 D1) |
+| Licence | **CC BY 4.0**, free for non-commercial use, no key |
+| Attribution to show | "Weather and place search: Open-Meteo (CC BY 4.0)" |
+| Adapter | [src/lib/integrations/open-meteo.ts](../src/lib/integrations/open-meteo.ts): 8 s timeout, 2 retries, Zod-validated, mapped to a `WeatherBundle` ([src/lib/schemas/weather.ts](../src/lib/schemas/weather.ts)) |
+| Privacy | Only the 0.1° cell is sent (the adapter refuses anything else) |
+
+The model's grid point differs from the cell (for -0.9, 36.8 it answers -0.879, 36.792); the cell stays the cache
+key. Hourly soil values are `null` for the last ~20 hours of day 16, so every forecast value may be `null`.
