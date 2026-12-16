@@ -137,3 +137,13 @@ Example, Gatundu North (-0.9, 36.8): long rains usually bring 254–403 mm and s
 | Used for | The Market page (FP-5.1): maize, beans (rosecoco), tomatoes and Irish potatoes in their bags or crates; maize per kg across markets (ADR 0011) |
 | Caching | Firestore `markets/ken-wholesale`, the last 24 months for all wholesale markets; refreshed on the first visit after it is a day old (no cron); a copy up to 30 days old if HDX fails |
 | Adapter | `wholesalePrices()` in [src/lib/integrations/hdx.ts](../src/lib/integrations/hdx.ts): 20 s timeout, 1 retry, pages of 10,000; pads `HDX_APP_ID` to whole base64 blocks (ADR 0001 D3). Loader [src/lib/market/prices.ts](../src/lib/market/prices.ts) |
+
+## Gemini API (Ask FarmPulse)
+
+| | |
+|---|---|
+| API | `POST https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:streamGenerateContent?alt=sse`, key in the `x-goog-api-key` header; `systemInstruction`, `contents`, `safetySettings`, `generationConfig {temperature: 0.3, maxOutputTokens: 600}` |
+| Model | `GEMINI_MODEL` (ADR 0001 D4: `gemini-3.5-flash-lite`), free tier on a project with no billing |
+| Safety | Harassment, hate speech, sexually explicit and dangerous content blocked at "medium and above". A blocked question or answer ends the stream with `blocked: true` |
+| Stream | Server-sent events separated by CRLF blank lines; each `data:` is JSON with `candidates[0].content.parts[].text`; the last has `finishReason` and token counts |
+| Adapter | `streamGemini()` in [src/lib/integrations/gemini.ts](../src/lib/integrations/gemini.ts): 30 s for the whole answer, one retry on 429/5xx before anything has streamed. Server-only; never called from the browser |
