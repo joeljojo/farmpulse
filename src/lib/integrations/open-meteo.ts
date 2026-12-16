@@ -64,7 +64,7 @@ const forecastResponseSchema = z.object({
 export type ForecastResponse = z.infer<typeof forecastResponseSchema>;
 
 export type Cell = { lat: number; lon: number };
-export type ForecastOptions = Pick<FetchJsonOptions, "fetchImpl" | "timeoutMs" | "retries" | "backoffMs"> & {
+export type ForecastOptions = Pick<FetchJsonOptions, "fetchImpl" | "timeoutMs" | "retries" | "backoffMs" | "init"> & {
   now?: Date;
   baseUrl?: string;
 };

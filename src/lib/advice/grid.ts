@@ -15,3 +15,13 @@ export function roundToGrid(value: number): number {
 export function cellId(lat: number, lon: number): string {
   return `${roundToGrid(lat).toFixed(1)}_${roundToGrid(lon).toFixed(1)}`;
 }
+
+/** The cell's centre from its id, or null if the id is not a canonical cell id ("-1.0_36.9", not "-1_36.90"). */
+export function parseCellId(id: string): { lat: number; lon: number } | null {
+  const m = /^(-?\d{1,2}\.\d)_(-?\d{1,3}\.\d)$/.exec(id);
+  if (!m) return null;
+  const lat = Number(m[1]);
+  const lon = Number(m[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || cellId(lat, lon) !== id) return null;
+  return { lat, lon };
+}

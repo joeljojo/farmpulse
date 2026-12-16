@@ -1,0 +1,22 @@
+// GET /api/weather?cell= — the cached forecast bundle for one 0.1° grid cell (spec 2.8, FP-2.2).
+import { NextResponse, type NextRequest } from "next/server";
+import { parseCellId } from "@/lib/advice/grid";
+import { getWeather, WEATHER_MAX_AGE_MS } from "@/lib/weather/get-weather";
+
+export async function GET(request: NextRequest) {
+  const cell = request.nextUrl.searchParams.get("cell") ?? "";
+  if (!parseCellId(cell)) {
+    return NextResponse.json({ error: 'cell must be a grid cell id such as "-0.9_36.8"' }, { status: 400 });
+  }
+  try {
+    const { bundle, ageMs } = await getWeather(cell);
+    // Let the CDN keep the answer for what is left of its 3 hours, at least a minute.
+    const fresh = Math.max(60, Math.floor((WEATHER_MAX_AGE_MS - ageMs) / 1000));
+    return NextResponse.json(bundle, {
+      headers: { "Cache-Control": `public, max-age=0, s-maxage=${fresh}` },
+    });
+  } catch (error) {
+    console.error("GET /api/weather failed", error instanceof Error ? error.message : error);
+    return NextResponse.json({ error: "Weather is unavailable right now" }, { status: 503 });
+  }
+}
