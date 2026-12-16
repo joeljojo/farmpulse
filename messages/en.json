@@ -666,5 +666,35 @@
     "staleNote": "We could not refresh the map just now, so this is the last one we have.",
     "unavailableTitle": "The county rain map is unavailable right now",
     "unavailableBody": "We could not reach the weather service. Please try again in a few minutes."
+  },
+  "cropsPage": {
+    "title": "Which crops suit this week?",
+    "subtitle": "{subcounty} · based on the next 7 days",
+    "metaTitle": "Which crops suit this week in {subcounty}, {county} County",
+    "metaDescription": "This week's water need and useful rain for maize, beans, tomatoes, kale and potatoes in {subcounty}, {county} County.",
+    "tableTitle": "Crops this week: status, reason and water",
+    "columns": {
+      "crop": "Crop",
+      "status": "This week",
+      "why": "Why",
+      "water": "Water: crop needs vs useful rain (7 days)"
+    },
+    "needs": "Needs",
+    "usefulRain": "Useful rain",
+    "mm": "{mm} mm",
+    "raised": "{warning} {note}",
+    "stageNote": "Water use is for the {stage} stage. Change it here:",
+    "note": "Crop water use = typical crop factor × evaporation from the forecast (FAO-56 method). Useful rain = {pct}% of rain on days with {min} mm or more. If useful rain is below the need, the gap is how much to irrigate.",
+    "caption": "Rain covers the water need of {n} of {total} crops this week.",
+    "captionAll": "Rain covers the water need of every crop this week.",
+    "captionNone": "Rain covers the water need of none of the crops this week.",
+    "chartTitle": "Water: crop needs vs useful rain (7 days)",
+    "tableColumns": {
+      "crop": "Crop",
+      "need": "Needs (mm)",
+      "rain": "Useful rain (mm)",
+      "gap": "Gap (mm)"
+    },
+    "source": "Open-Meteo forecast for this ~11 km area; crop factors FAO-56"
   }
 }

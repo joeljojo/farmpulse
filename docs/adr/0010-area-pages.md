@@ -24,7 +24,10 @@ as tabs of one area. The spec and task list leave a few points open:
    The table's note gives these limits and points to the hour-by-hour spray advice, because a day's maximum wind is
    coarser than the Spray rule's hourly check.
 2. **Crop status (crops page)** is the Irrigate rule for that crop at the chosen stage. When a heavy-rain or
-   fungal-disease warning applies this week, a Good becomes Caution and the reason names the warning.
+   fungal-disease warning applies this week, a Good becomes Caution. The reason then starts with the warning (heavy
+   rain first, by severity) and the crop's disease note, all of which are about wet weather, followed by the Irrigate
+   rule's own sentence. Caution and Avoid from the water balance stay as they are. The stage comes from the URL
+   (`?stage=`, default Growing) and applies to every crop; "Any crop" is not listed.
 3. **The map shows the next 7 or 16 days only** (`?days=7|16`). The "vs normal" toggle in the mockup is left out: the
    normals are per grid cell, not per county, and one batched call cannot cover them.
 4. **Tabs and URLs.** Every area page is `/{tab}/{county}/{sub-county}?lat=&lon=` with `tab` one of advice, forecast,
