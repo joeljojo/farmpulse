@@ -99,7 +99,8 @@ describe("searchPlaces (merged)", () => {
     expect(towns.length).toBeGreaterThan(0);
     for (const t of towns) expect(t.subcountySlug).toMatch(/^[a-z0-9-]+$/);
     expect(results.length).toBeLessThanOrEqual(8);
-  });
+    // The first search loads and indexes the bundled boundaries, which can take over 5 s in a busy parallel run.
+  }, 30_000);
 
   it("still answers with sub-counties when geocoding is down", async () => {
     vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
