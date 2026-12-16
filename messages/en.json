@@ -756,5 +756,16 @@
     "unavailable": "Market prices are not available right now. Please try again later.",
     "stale": "Showing prices saved {age}. Fresh prices could not be loaded.",
     "noMarkets": "No wholesale market has published prices in the last 12 months."
+  },
+  "ask": {
+    "guard": {
+      "empty": "Please type a question about farming or the weather.",
+      "tooLong": "Please keep your question shorter (up to 400 characters).",
+      "dose": "**I can't give doses or mixing rates for farm chemicals.** The right product and amount depend on your crop, the pest and the product. Read the label, and ask a local agricultural extension officer or a registered agro-dealer before you spray.",
+      "injection": "**I can only answer questions about farming and the weather in this area.** Please ask about planting, spraying, irrigation, harvesting or the forecast.",
+      "harm": "**I can't help with anything that could harm people or animals.** If someone has swallowed or breathed in a farm chemical, get medical help immediately and take the product label with you.",
+      "replaced": "**I can't give amounts for farm chemicals.** Read the product label, and ask a local agricultural extension officer or a registered agro-dealer for the right product and rate.",
+      "blocked": "**I can't answer that one.** Please ask about farming or the weather in this area."
+    }
   }
 }
