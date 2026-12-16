@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { locate } from "@/lib/advice/locate";
 import { allAreaParams, resolveArea } from "@/lib/places/area";
 import { parseLastArea } from "@/lib/places/last-area";
-import { POPULAR_TOWNS, popularAreas } from "@/lib/places/popular";
+import { POPULAR_TOWNS, popularAreaParams, popularAreas } from "@/lib/places/popular";
 
 describe("resolveArea", () => {
   it("shows the area and cell from a canonical URL (ADR 0005 example)", async () => {
@@ -45,6 +45,17 @@ describe("resolveArea", () => {
     });
   });
 
+  it("redirects on the same tab and keeps the map's choices (FP-4.x)", async () => {
+    expect(await resolveArea("kiambu", "gatundu-north", { lat: "-0.97", lon: "36.9" }, "forecast")).toEqual({
+      kind: "redirect",
+      href: "/forecast/kiambu/gatundu-north?lat=-1.0&lon=36.9",
+    });
+    expect(await resolveArea("kiambu", "gatundu-north", { days: "16", view: "table", crop: "beans" }, "map")).toEqual({
+      kind: "redirect",
+      href: "/map/kiambu/gatundu-north?lat=-0.9&lon=36.8&crop=beans&days=16&view=table",
+    });
+  });
+
   it.each([
     ["missing", {}],
     ["invalid", { lat: "abc", lon: "36.8" }],
@@ -74,6 +85,13 @@ describe("resolveArea", () => {
 });
 
 describe("popular areas", () => {
+  it("lists each popular area's path once, for the other tabs' prerendering", async () => {
+    const params = await popularAreaParams();
+    expect(params.length).toBeGreaterThan(0);
+    expect(params.length).toBeLessThanOrEqual(POPULAR_TOWNS.length);
+    expect(new Set(params.map((p) => `${p.county}/${p.subcounty}`)).size).toBe(params.length);
+  });
+
   it("links every town to an advice URL in its own sub-county", async () => {
     const areas = await popularAreas();
     expect(areas.map((a) => a.name)).toEqual(POPULAR_TOWNS.map((t) => t.name));

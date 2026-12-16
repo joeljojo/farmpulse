@@ -1,11 +1,11 @@
-// FP-1.5: the advice URL /advice/{county}/{sub-county}?lat=&lon= → the area to show.
+// FP-1.5: an area URL /{tab}/{county}/{sub-county}?lat=&lon= → the area to show (advice, forecast, season, map, crops).
 // The path names the area; lat/lon pick the weather cell. Both survive reloads and sharing.
 import "server-only";
 
 import { roundToGrid } from "@/lib/advice/grid";
 import { loadBoundaries } from "@/lib/advice/boundaries";
 import { locate, subcountyCell } from "@/lib/advice/locate";
-import { adviceHref, cropChoice } from "@/lib/places/href";
+import { areaHref, pageChoice, type AreaTab } from "@/lib/places/href";
 import { locateQuerySchema, type SubcountyPoint } from "@/lib/schemas/geo";
 
 export type AreaView = {
@@ -31,7 +31,7 @@ export async function allAreaParams(): Promise<{ county: string; subcounty: stri
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /**
- * Decide what an advice URL shows.
+ * Decide what an area URL shows (redirects stay on the same tab and keep the page's choices).
  * - Unknown county/sub-county: not found.
  * - Missing, invalid or out-of-county coordinates: redirect to the sub-county's own grid cell.
  * - Coordinates finer than 0.1°: redirect to the rounded URL (one canonical URL per area and cell).
@@ -39,14 +39,15 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 export async function resolveArea(
   countySlug: string,
   subcountySlug: string,
-  search: { lat?: string | string[]; lon?: string | string[]; crop?: string | string[]; stage?: string | string[] },
+  search: Record<string, string | string[] | undefined>,
+  tab: AreaTab = "advice",
 ): Promise<Resolution> {
   const s = await findSubcounty(countySlug, subcountySlug);
   if (!s) return { kind: "notFound" };
 
   const toOwnCell = async (): Promise<Resolution> => {
     const cell = (await subcountyCell(s.pcode)) ?? { lat: roundToGrid(s.lat), lon: roundToGrid(s.lon) };
-    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, ...cell }, cropChoice(search)) };
+    return { kind: "redirect", href: areaHref(tab, { countySlug, subcountySlug, ...cell }, pageChoice(search)) };
   };
 
   const rawLat = first(search.lat);
@@ -61,7 +62,7 @@ export async function resolveArea(
   if (!loc || loc.county.slug !== countySlug) return toOwnCell();
 
   if (rawLat !== lat.toFixed(1) || rawLon !== lon.toFixed(1)) {
-    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, lat, lon }, cropChoice(search)) };
+    return { kind: "redirect", href: areaHref(tab, { countySlug, subcountySlug, lat, lon }, pageChoice(search)) };
   }
   return {
     kind: "ok",

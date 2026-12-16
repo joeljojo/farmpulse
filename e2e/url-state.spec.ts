@@ -1,6 +1,6 @@
 // FP-1.5 "Done when": reloading or sharing the URL restores the same area; last area remembered in localStorage.
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { expectNoAxeViolations } from "./axe";
 
 const URL_GN = "/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8";
 
@@ -8,12 +8,6 @@ async function expectGatunduNorth(page: Page) {
   await expect(page.getByRole("heading", { level: 1, name: "Farm advice for Gatundu North" })).toBeVisible();
   await expect(page.getByTestId("area-subtitle")).toHaveText("Kiambu County · around −0.90, 36.80");
   await expect(page).toHaveURL(/\/advice\/kiambu\/gatundu-north\?lat=-0\.9&lon=36\.8$/);
-}
-
-async function expectNoAxeViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  const summary = results.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target.join(" ")) }));
-  expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
 }
 
 test("search → area URL; reload and a fresh visitor see the same area", async ({ page, browser }) => {

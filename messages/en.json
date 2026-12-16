@@ -142,6 +142,22 @@
     },
     "footer": "Weather and place search: Open-Meteo (CC BY 4.0) · Prices: WFP via HDX · Boundaries: IEBC via OCHA, HDX (CC BY-IGO 3.0) · Advice is guidance only."
   },
+  "nav": {
+    "label": "Area pages",
+    "mobileLabel": "Area pages",
+    "advice": "Advice",
+    "forecast": "Forecast",
+    "season": "Season",
+    "map": "Area map",
+    "crops": "Crops",
+    "short": {
+      "advice": "Advice",
+      "forecast": "Forecast",
+      "season": "Season",
+      "map": "Map",
+      "crops": "Crops"
+    }
+  },
   "area": {
     "title": "Farm advice for {subcounty}",
     "subtitle": "{county} County · around {lat}, {lon}",
@@ -447,5 +463,61 @@
     "showers": "Showers",
     "thunder": "Thunderstorms",
     "unknown": "No data"
+  },
+  "forecast": {
+    "title": "16-day forecast",
+    "subtitle": "{subcounty} · {county} County",
+    "metaTitle": "16-day forecast for {subcounty}, {county} County",
+    "metaDescription": "Daily weather for the next 16 days in {subcounty}, {county} County, with the farm jobs each day suits.",
+    "tableTitle": "Weather for each of the next 16 days",
+    "columns": {
+      "day": "Day",
+      "weather": "Weather",
+      "highLow": "High / low",
+      "rain": "Rain",
+      "chance": "Chance",
+      "wind": "Wind",
+      "goodFor": "Good for"
+    },
+    "todayMark": "today",
+    "high": "High {c}°",
+    "low": "low {c}°",
+    "rainMm": "{mm} mm",
+    "chance": "{pct}%",
+    "chanceLabel": "{pct}% chance of rain",
+    "wind": "{kmh} km/h",
+    "none": "–",
+    "goodFor": {
+      "stayOff": "Stay off fields",
+      "planting": "Planting if moist",
+      "spraying": "Spraying · drying",
+      "drying": "Drying",
+      "unknown": "No data"
+    },
+    "goodForNote": "Stay off fields: {heavy} mm of rain or more. Planting if moist: {dry} mm or more. Spraying needs wind up to {wind} km/h; check the hour-by-hour spray advice before you spray.",
+    "source": "Open-Meteo forecast for this ~11 km area",
+    "temp": {
+      "title": "Temperature, next 48 hours",
+      "unit": "°C",
+      "caption": "Warmest about {max}°C {maxWhen}; coolest about {min}°C {minWhen}.",
+      "captionNone": "There is no temperature forecast for the next 48 hours.",
+      "columns": {
+        "time": "Time",
+        "temp": "Temperature (°C)"
+      }
+    },
+    "rain": {
+      "title": "Rain, next 48 hours",
+      "unit": "mm per 2 hours",
+      "caption": "About {total} mm of rain in the next 48 hours, most of it {when}.",
+      "captionDry": "Little or no rain in the next 48 hours.",
+      "note": "Two separate charts so each has its own clear scale.",
+      "columns": {
+        "time": "From",
+        "rain": "Rain (mm)"
+      }
+    },
+    "at": "around {time} {day}",
+    "unavailable": "The forecast does not reach today yet."
   }
 }

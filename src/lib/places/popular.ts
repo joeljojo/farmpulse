@@ -31,3 +31,16 @@ export async function popularAreas(): Promise<PopularArea[]> {
   }
   return out;
 }
+
+/**
+ * The popular areas' paths, for the other area tabs' generateStaticParams (ADR 0010 §4): their shells are prerendered
+ * and every other area renders on its first visit.
+ */
+export async function popularAreaParams(): Promise<{ county: string; subcounty: string }[]> {
+  const seen = new Map<string, { county: string; subcounty: string }>();
+  for (const town of POPULAR_TOWNS) {
+    const loc = await locate(town.lat, town.lon);
+    if (loc) seen.set(`${loc.county.slug}/${loc.subcounty.slug}`, { county: loc.county.slug, subcounty: loc.subcounty.slug });
+  }
+  return [...seen.values()];
+}
