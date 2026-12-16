@@ -48,6 +48,19 @@ as tabs of one area. The spec and task list leave a few points open:
      window is the usual onset quartiles. The time to harvest is the sum of the crop's FAO-56 stage lengths.
    - *Between seasons*: the next season's band (no line yet), its usual onset, its normal total and its usual longest
      dry spell. No rainy-days chart.
+7. **County rain map** (FP-4.3).
+   - *Points*: each county's label point (inside the county), not its geometric centroid, which can fall outside a
+     county with a ragged or coastal outline. Rounded to the 0.1° grid like every other point sent to Open-Meteo.
+   - *Legend*: six steps of `--ramp-1..6`. The 7-day limits are the mockup's (5, 12, 20, 28, 36 mm); the 16-day limits
+     are about twice as wide (10, 25, 40, 55, 70 mm). Map values are whole millimetres, as in the mockup.
+   - *"Wetter than N of the other 46 counties"* counts the counties with strictly less rain (ties are not "wetter").
+   - *Freshness*: the cron job runs at 03:00 UTC (06:00 in Nairobi). A record older than 26 hours, or a missing one, is
+     rebuilt on the next visit, so the map survives a missed cron run. If Open-Meteo is down, a record up to 7 days old
+     is shown with a note.
+   - *Shapes*: projected once by `npm run geo:map` (equirectangular, x scaled by cos of the middle latitude). The
+     visitor's sub-county is outlined in the accent colour, as in the mockup, and pinned at its grid point.
+   - *jobRuns* are written with the time in the id. Deleting them after 30 days (spec 2.7) needs a Firestore TTL policy
+     on the collection, which is set in the Firebase console, not in code.
 
 ## Consequences
 

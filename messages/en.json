@@ -621,5 +621,50 @@
       "note": "FarmPulse shows “Rains have started” when {mm} mm falls over {days} days with no long dry spell forecast."
     },
     "source": "Open-Meteo; normal range from 1991–2020 at this spot"
+  },
+  "map": {
+    "title": "Rain expected in the next {days} days, by county",
+    "subtitle": "Compare your area with the rest of Kenya",
+    "metaTitle": "Rain by county in Kenya, next 7 and 16 days",
+    "metaDescription": "Forecast rain for the next 7 and 16 days in each of Kenya's 47 counties, compared with {subcounty}, {county} County.",
+    "periodLabel": "Period",
+    "viewLabel": "View",
+    "periods": {
+      "7": "Next 7 days",
+      "16": "Next 16 days"
+    },
+    "views": {
+      "map": "Map",
+      "grid": "Grid",
+      "table": "Table"
+    },
+    "unit": "mm",
+    "legendLabel": "Rain in mm",
+    "yourArea": "Your area: {county}",
+    "pin": "Your area: {subcounty}",
+    "wetterThan": "Wetter than {n} of the other {others} counties",
+    "wetterThanAll": "Wetter than all {others} other counties",
+    "wetterThanNone": "Not wetter than any other county",
+    "wettest": "Wettest counties",
+    "driest": "Driest counties",
+    "mm": "{mm} mm",
+    "noData": "no data",
+    "countyValue": "{county}: {value}",
+    "hint": "Hover over or tap a county to see its rain. The grid and the table list every county.",
+    "caption": "Most rain is expected in {wettest} ({wettestMm} mm) and least in {driest} ({driestMm} mm).",
+    "captionYours": "{county}, your county, expects {mm} mm.",
+    "mapLabel": "Map of Kenya's 47 counties, shaded by the rain expected in the next {days} days.",
+    "tableTitle": "Rain expected in the next {days} days, by county",
+    "columns": {
+      "rank": "Rank",
+      "county": "County",
+      "rain": "Rain (mm)"
+    },
+    "yourCounty": "your county",
+    "source": "Open-Meteo forecast at a point inside each county, {from} to {to}",
+    "updated": "Map updated {age}",
+    "staleNote": "We could not refresh the map just now, so this is the last one we have.",
+    "unavailableTitle": "The county rain map is unavailable right now",
+    "unavailableBody": "We could not reach the weather service. Please try again in a few minutes."
   }
 }

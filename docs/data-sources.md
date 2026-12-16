@@ -87,9 +87,20 @@ key. Hourly soil values are `null` for the last ~20 hours of day 16, so every fo
 | | |
 |---|---|
 | API | Same endpoint with `daily=precipitation_sum`, `past_days=92`, `forecast_days=1`, `timezone=Africa/Nairobi` (ADR 0009) |
-| Used for | The onset rule (Plant: "have the rains started?") and "Season so far" on the advice page; the season page in Phase 4 |
+| Used for | The onset rule (Plant: "have the rains started?"), "Season so far" on the advice page and the season page |
 | Caching | `recentRain/{cellId}` for 12 h; a copy up to 6 days old if Open-Meteo fails, merged with the bundle's own 7 past days |
 | Adapter | `recentRain()` in [src/lib/integrations/open-meteo.ts](../src/lib/integrations/open-meteo.ts); loader [src/lib/weather/recent-rain.ts](../src/lib/weather/recent-rain.ts) |
+
+## Open-Meteo forecast, 47 county points (county rain map)
+
+| | |
+|---|---|
+| API | Same endpoint, **one batched request**: `latitude` and `longitude` as comma-separated lists of 47 points, `daily=precipitation_sum`, `forecast_days=16`, `timezone=Africa/Nairobi`. The answer is a JSON array, one entry per point, in order |
+| Points | Each county's label point from `ken-areas.json` (a point inside the county, so coastal counties never fall in the sea), rounded to the 0.1° grid |
+| Used for | The county rain map (FP-4.3): 7- and 16-day totals and ranks |
+| Caching | Firestore `areaMaps/latest`, rebuilt by the daily Vercel cron (`/api/cron/area-map`, 03:00 UTC); rebuilt on a visit if missing or older than 26 h; a copy up to 7 days old if Open-Meteo fails. Every cron run is logged in `jobRuns` |
+| Adapter | `countyRain()` in [src/lib/integrations/open-meteo.ts](../src/lib/integrations/open-meteo.ts): 15 s timeout, 2 retries; refuses an answer with fewer entries than points. Loader [src/lib/map/area-map.ts](../src/lib/map/area-map.ts) |
+| Map shapes | `npm run geo:map` projects the county and sub-county boundaries once to SVG paths in [src/lib/map/kenya-map.json](../src/lib/map/kenya-map.json) (server-only; the page sends the 47 county paths and the visitor's sub-county outline) |
 
 ## Open-Meteo historical archive (1991–2020 normals)
 

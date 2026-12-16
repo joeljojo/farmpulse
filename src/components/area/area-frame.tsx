@@ -28,11 +28,11 @@ type Names = { subcounty: string; county: string };
 
 type FrameProps = AreaPageProps & {
   tab: AreaTab;
-  /** The h1; known from the path alone, so it shows before the coordinates are checked. */
-  title: (names: Names) => string;
+  /** The h1, from the path (and the page's URL choices); it shows before the coordinates are checked. */
+  title: (names: Names, search: Awaited<AreaSearch>) => string;
   /** May be async, e.g. to read the clock after io() (the season page names today's season). */
   subtitle: (area: AreaView) => string | Promise<string>;
-  /** A control on the right of the heading (the advice page's "Change location"). */
+  /** Controls on the right of the heading ("Change location", the map's switches); may read the URL. */
   action?: ReactNode;
   children: ReactNode;
 };
@@ -81,7 +81,7 @@ async function Heading(props: AreaPageProps & Pick<FrameProps, "tab" | "title" |
   return (
     <>
       <h1 className="text-[19px] font-semibold tracking-tight md:text-[22px]">
-        {props.title({ subcounty: s.name, county: s.county })}
+        {props.title({ subcounty: s.name, county: s.county }, await props.searchParams)}
       </h1>
       <Suspense fallback={<p className="mt-1 text-muted-foreground">{strings.area.loading}</p>}>
         <Subtitle {...props} />
@@ -109,7 +109,7 @@ export function AreaFrame({ tab, params, searchParams, title, subtitle, action, 
           {action && (
             <>
               <span className="flex-1" />
-              {action}
+              <Suspense fallback={null}>{action}</Suspense>
             </>
           )}
         </div>

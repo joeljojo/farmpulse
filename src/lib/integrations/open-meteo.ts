@@ -4,7 +4,7 @@ import "server-only";
 
 import { z } from "zod";
 import { cellId, roundToGrid } from "@/lib/advice/grid";
-import { fetchJson, type FetchJsonOptions } from "@/lib/integrations/http";
+import { fetchJson, UpstreamError, type FetchJsonOptions } from "@/lib/integrations/http";
 import { weatherBundleSchema, type WeatherBundle } from "@/lib/schemas/weather";
 
 const DEFAULT_BASE = "https://api.open-meteo.com";
@@ -246,4 +246,34 @@ export async function recentRain(cell: Cell, options: Omit<ForecastOptions, "now
   };
 }
 
-export const openMeteo = { forecast, archive, recentRain };
+// ---------------------------------------------------------------------------------------------------------------
+// County rain (FP-4.3): daily rain from today for the next 16 days at the 47 county label points, in one batched
+// request. With several coordinates Open-Meteo answers with an array, one entry per point, in the same order.
+
+const countyRainResponseSchema = z.array(recentRainResponseSchema).min(1);
+
+export function countyRainUrl(points: readonly Cell[], base = baseUrl()): string {
+  const params = new URLSearchParams({
+    latitude: points.map((p) => p.lat.toFixed(1)).join(","),
+    longitude: points.map((p) => p.lon.toFixed(1)).join(","),
+    daily: "precipitation_sum",
+    forecast_days: String(FORECAST_DAYS),
+    timezone: TIMEZONE,
+  });
+  return `${base}/v1/forecast?${params}`;
+}
+
+/** Daily rain for the next 16 days at each point, in order. 15 s timeout (a larger answer) and 2 retries. */
+export async function countyRain(points: readonly Cell[], options: Omit<ForecastOptions, "now"> = {}): Promise<RecentRain[]> {
+  points.forEach(assertGridCell);
+  const { baseUrl: base, timeoutMs = 15_000, retries = 2, ...rest } = options;
+  const body = await fetchJson(countyRainUrl(points, base), countyRainResponseSchema, { timeoutMs, retries, ...rest });
+  if (body.length !== points.length) {
+    throw new UpstreamError(`Open-Meteo answered for ${body.length} of ${points.length} points`);
+  }
+  return body.map((entry) => ({
+    days: entry.daily.time.map((date, i) => ({ date, rainMm: round(entry.daily.precipitation_sum[i], 1) })),
+  }));
+}
+
+export const openMeteo = { forecast, archive, recentRain, countyRain };

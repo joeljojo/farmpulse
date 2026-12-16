@@ -85,6 +85,9 @@
   --ramp-4: #5e9cd3;
   --ramp-5: #2e73b5;
   --ramp-6: #164f86;
+  /* Text on the ramp (same in both themes, like the ramp): dark on steps 1–4, white on 5–6 (≥ 4.5:1). */
+  --ramp-ink: #18241d;
+  --ramp-ink-inverse: #ffffff;
 
   --chart-1: var(--rain);
   --chart-2: var(--rain-heavy);
@@ -209,6 +212,8 @@
   --color-ramp-4: var(--ramp-4);
   --color-ramp-5: var(--ramp-5);
   --color-ramp-6: var(--ramp-6);
+  --color-ramp-ink: var(--ramp-ink);
+  --color-ramp-ink-inverse: var(--ramp-ink-inverse);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
