@@ -1,6 +1,6 @@
 // Advice page for one area (FP-1.5): /advice/{county}/{sub-county}?lat=&lon=.
 // The path names the area and is prerendered for all 290 sub-counties; lat/lon (the weather cell) are read per
-// request inside <Suspense>. The advice itself arrives in Phase 3.
+// request. All URL data is read inside <Suspense>, so a navigation shows the page frame at once (instant shell). The advice itself arrives in Phase 3.
 import { Info, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -64,28 +64,47 @@ async function AreaDetails({
   );
 }
 
-export default async function AdvicePage({ params, searchParams }: PageProps<"/advice/[county]/[subcounty]">) {
+type AreaProps = Pick<PageProps<"/advice/[county]/[subcounty]">, "params" | "searchParams">;
+
+/** The header with the area chip. Until the area is known, the plain header. */
+async function AreaHeader({ params }: Pick<AreaProps, "params">) {
+  const { county, subcounty } = await params;
+  const s = await findSubcounty(county, subcounty);
+  return <AppHeader area={s && { subcounty: s.name, county: s.county }} />;
+}
+
+async function AreaHeading({ params, searchParams }: AreaProps) {
   const { county, subcounty } = await params;
   const s = await findSubcounty(county, subcounty);
   if (!s) notFound();
 
   return (
+    <>
+      <h1 className="text-[19px] font-semibold tracking-tight md:text-[22px]">{fill(t.title, { subcounty: s.name })}</h1>
+      <Suspense fallback={<p className="mt-1 text-muted-foreground">{t.loading}</p>}>
+        <AreaDetails county={county} subcounty={subcounty} searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+export default function AdvicePage({ params, searchParams }: PageProps<"/advice/[county]/[subcounty]">) {
+  return (
     <div className="flex min-h-full flex-1 flex-col">
-      <AppHeader area={{ subcounty: s.name, county: s.county }} />
+      <Suspense fallback={<AppHeader />}>
+        <AreaHeader params={params} />
+      </Suspense>
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-12 md:px-7">
         <div className="mb-5 flex flex-wrap items-end gap-4">
           <div className="min-w-0">
-            <h1 className="text-[19px] font-semibold tracking-tight md:text-[22px]">
-              {fill(t.title, { subcounty: s.name })}
-            </h1>
-            <Suspense fallback={<p className="mt-1 text-muted-foreground">{t.loading}</p>}>
-              <AreaDetails county={county} subcounty={subcounty} searchParams={searchParams} />
+            <Suspense fallback={<p className="text-muted-foreground">{t.loading}</p>}>
+              <AreaHeading params={params} searchParams={searchParams} />
             </Suspense>
           </div>
           <span className="flex-1" />
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-ring"
           >
             <MapPin className="size-4" aria-hidden />
             {t.change}
