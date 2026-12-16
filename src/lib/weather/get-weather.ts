@@ -9,6 +9,11 @@ import { weatherBundleSchema, type WeatherBundle } from "@/lib/schemas/weather";
 
 /** Spec 2.7 / CLAUDE.md rule 6: weather is fresh for 3 h per grid cell. */
 export const WEATHER_MAX_AGE_MS = 3 * 60 * 60 * 1000;
+/**
+ * FP-2.5: when Open-Meteo fails, a cached copy up to this old is served with an "updated X hours ago" banner.
+ * Older than that, its forecast has mostly passed, so the page shows the error card instead.
+ */
+export const WEATHER_STALE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
 /** The same lifetime for Next.js's fetch cache, in seconds (FP-2.2). */
 export const WEATHER_REVALIDATE_S = WEATHER_MAX_AGE_MS / 1000;
 
@@ -16,8 +21,11 @@ export type WeatherResult = {
   bundle: WeatherBundle;
   fetchedAt: Date;
   ageMs: number;
-  /** "cache": read from Firestore; "upstream": fetched from Open-Meteo for this request. */
-  source: "cache" | "upstream";
+  /**
+   * "cache": a fresh Firestore copy; "upstream": fetched from Open-Meteo for this request; "stale": Open-Meteo
+   * failed, so this is an older copy (FP-2.5) and the page says how old.
+   */
+  source: "cache" | "upstream" | "stale";
 };
 
 export type WeatherDeps = {
@@ -68,14 +76,21 @@ async function load(id: string, cell: Cell, deps: WeatherDeps): Promise<WeatherR
   if (cached && isFresh(cached, WEATHER_MAX_AGE_MS)) {
     return { bundle: cached.data, fetchedAt: cached.fetchedAt, ageMs: cached.ageMs, source: "cache" };
   }
-  return refresh(id, cell, deps);
+  try {
+    return await refresh(id, cell, deps);
+  } catch (error) {
+    if (!cached || !isFresh(cached, WEATHER_STALE_MAX_AGE_MS)) throw error;
+    console.warn(`weatherCells/${id}: refresh failed, serving a copy ${Math.round(cached.ageMs / 60000)} min old`,
+      error instanceof Error ? error.message : error);
+    return { bundle: cached.data, fetchedAt: cached.fetchedAt, ageMs: cached.ageMs, source: "stale" };
+  }
 }
 
 /**
  * Weather for a cell id such as "-0.9_36.8". Serves the Firestore copy while it is younger than 3 h; otherwise
  * fetches, stores and returns a new bundle. Requests for the same cell that arrive while one is loading share
- * its result. Throws InvalidCellError for a bad id and UpstreamError if the fetch fails (FP-2.5 adds the stale
- * fallback).
+ * its result. If Open-Meteo fails, serves a copy up to 3 days old as "stale" (FP-2.5). Throws InvalidCellError for a
+ * bad id, and UpstreamError (or a ZodError) when the fetch fails and there is no usable copy.
  */
 export async function getWeather(id: string, overrides: Partial<WeatherDeps> = {}): Promise<WeatherResult> {
   const deps = { ...defaultDeps, ...overrides };

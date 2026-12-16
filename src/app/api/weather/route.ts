@@ -16,9 +16,10 @@ export async function GET(request: NextRequest) {
   if (!limit.ok) return tooManyRequests(limit, "weather");
 
   try {
-    const { bundle, ageMs } = await getWeather(cell);
-    // Let the CDN keep the answer for what is left of its 3 hours, at least a minute.
-    const fresh = Math.max(60, Math.floor((WEATHER_MAX_AGE_MS - ageMs) / 1000));
+    const { bundle, ageMs, source } = await getWeather(cell);
+    // Let the CDN keep the answer for what is left of its 3 hours, at least a minute. A stale copy (Open-Meteo
+    // down, FP-2.5) is kept for a minute only, so the fresh forecast replaces it as soon as it is back.
+    const fresh = source === "stale" ? 60 : Math.max(60, Math.floor((WEATHER_MAX_AGE_MS - ageMs) / 1000));
     return NextResponse.json(bundle, {
       headers: { "Cache-Control": `public, max-age=0, s-maxage=${fresh}` },
     });

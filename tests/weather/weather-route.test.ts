@@ -52,6 +52,13 @@ describe("GET /api/weather", () => {
     expect(getWeather).toHaveBeenCalledWith("-0.9_36.8");
   });
 
+  it("lets the CDN keep a stale copy for one minute only (FP-2.5)", async () => {
+    getWeather.mockResolvedValue({ bundle: { cellId: "-0.9_36.8" }, ageMs: 5 * HOUR, source: "stale" });
+    const res = await call("cell=-0.9_36.8");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("public, max-age=0, s-maxage=60");
+  });
+
   it("rejects a cell that is not a grid cell id, without counting it", async () => {
     for (const q of ["cell=-0.93_36.81", "cell=", ""]) expect((await call(q)).status).toBe(400);
     expect(getWeather).not.toHaveBeenCalled();

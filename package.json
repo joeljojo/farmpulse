@@ -50,6 +50,7 @@
     "firebase": "^13.5.0",
     "firebase-tools": "^15.39.0",
     "mapshaper": "^0.8.23",
+    "msw": "^2.15.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"

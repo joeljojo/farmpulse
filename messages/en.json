@@ -163,5 +163,23 @@
     "weather": "You have looked up the weather many times in the last hour. Please try again in {minutes} minutes.",
     "ask": "You have asked 5 questions today, the daily limit. Please ask again tomorrow.",
     "minute": "Please try again in a minute."
+  },
+  "weather": {
+    "loading": "Loading the weather…",
+    "updated": "Weather updated {age}",
+    "staleTitle": "Weather updated {age}",
+    "staleBody": "We could not reach the weather service just now, so this is the last forecast we have. It may be out of date.",
+    "unavailableTitle": "Weather is unavailable right now",
+    "unavailableBody": "We could not reach the weather service and have no recent forecast for this area. Please try again in a few minutes.",
+    "retry": "Try again",
+    "age": {
+      "justNow": "just now",
+      "minute": "1 minute ago",
+      "minutes": "{n} minutes ago",
+      "hour": "1 hour ago",
+      "hours": "{n} hours ago",
+      "day": "1 day ago",
+      "days": "{n} days ago"
+    }
   }
 }

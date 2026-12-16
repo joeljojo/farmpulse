@@ -1,6 +1,7 @@
 // Advice page for one area (FP-1.5): /advice/{county}/{sub-county}?lat=&lon=.
 // The path names the area and is prerendered for all 290 sub-counties; lat/lon (the weather cell) are read per
-// request. All URL data is read inside <Suspense>, so a navigation shows the page frame at once (instant shell). The advice itself arrives in Phase 3.
+// request. All URL data is read inside <Suspense>, so a navigation shows the page frame at once (instant shell).
+// The weather's freshness shows above the content (FP-2.5); the advice itself arrives in Phase 3.
 import { Info, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -8,8 +9,12 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/app-header";
 import { RememberArea } from "@/components/location-picker/last-area";
+import { WeatherStatus } from "@/components/weather/weather-status";
+import { cellId } from "@/lib/advice/grid";
 import { allAreaParams, findSubcounty, resolveArea } from "@/lib/places/area";
+import { adviceHref } from "@/lib/places/href";
 import { fill, strings } from "@/lib/strings";
+import { loadAreaWeather } from "@/lib/weather/area-weather";
 
 const t = strings.area;
 
@@ -64,6 +69,22 @@ async function AreaDetails({
   );
 }
 
+/** The area's weather, or how old it is and why (FP-2.5). Redirects and unknown areas are AreaDetails' job. */
+async function AreaWeather({ params, searchParams }: AreaProps) {
+  const { county, subcounty } = await params;
+  const resolved = await resolveArea(county, subcounty, await searchParams);
+  if (resolved.kind !== "ok") return null;
+  const { area } = resolved;
+  const weather = await loadAreaWeather(cellId(area.lat, area.lon));
+  const retryHref = adviceHref({
+    countySlug: area.county.slug,
+    subcountySlug: area.subcounty.slug,
+    lat: area.lat,
+    lon: area.lon,
+  });
+  return <WeatherStatus weather={weather} retryHref={retryHref} />;
+}
+
 type AreaProps = Pick<PageProps<"/advice/[county]/[subcounty]">, "params" | "searchParams">;
 
 /** The header with the area chip. Until the area is known, the plain header. */
@@ -109,6 +130,12 @@ export default function AdvicePage({ params, searchParams }: PageProps<"/advice/
             <MapPin className="size-4" aria-hidden />
             {t.change}
           </Link>
+        </div>
+
+        <div className="mb-4">
+          <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.weather.loading}</p>}>
+            <AreaWeather params={params} searchParams={searchParams} />
+          </Suspense>
         </div>
 
         <section className="rounded-xl border border-border bg-card p-[18px]">
