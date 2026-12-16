@@ -4,7 +4,7 @@
 import { DEFAULT_CROP, DEFAULT_STAGE, isCropKey, isStageKey, type CropKey, type StageKey } from "@/lib/advice/crops";
 import { roundToGrid } from "@/lib/advice/grid";
 
-export const AREA_TABS = ["advice", "forecast", "season", "map", "crops", "market"] as const;
+export const AREA_TABS = ["advice", "forecast", "season", "map", "crops", "market", "ask"] as const;
 export type AreaTab = (typeof AREA_TABS)[number];
 
 export const MAP_PERIODS = ["7", "16"] as const;

@@ -18,14 +18,17 @@ const NAIROBI_OFFSET_MS = 3 * HOUR_MS;
 export const LIMITS = {
   /** Token bucket: 60 weather requests an hour, refilling one a minute. */
   weather: { kind: "bucket", capacity: 60, refillPerMs: 60 / HOUR_MS },
-  /** 5 AI questions a day (spec 1.4, FP-2.4). */
+  /** 5 AI questions a day per device (spec 1.4, FP-5.4), counted under a hash of the browser's random device ID. */
   ask: { kind: "daily", max: 5 },
+  /** A looser daily cap per IP address, so one script cannot invent device IDs (ADR 0007 §7). */
+  askIp: { kind: "daily", max: 30 },
 } as const;
 export type LimitName = keyof typeof LIMITS;
 
 const stateSchema = z.object({
   weather: z.object({ tokens: z.number(), at: z.number() }).optional(),
   ask: z.object({ count: z.number().int() }).optional(),
+  askIp: z.object({ count: z.number().int() }).optional(),
 });
 export type RateState = z.infer<typeof stateSchema>;
 
@@ -62,10 +65,20 @@ function nextNairobiMidnight(now: Date): Date {
   return new Date(start + DAY_MS);
 }
 
-/** HMAC-SHA256 of the IP under the day's salt. The IP itself is never stored or logged. */
+/** HMAC-SHA256 of the IP (or device ID) under the day's salt. Neither is ever stored or logged. */
 export function hashIp(ip: string, date: string, secret: string): string {
   const daySalt = createHmac("sha256", secret).update(`rate-limit:${date}`).digest();
   return createHmac("sha256", daySalt).update(ip).digest("hex");
+}
+
+/** What a device's questions are counted under: its random ID, kept apart from IP addresses. */
+export const deviceSubject = (deviceId: string) => `device:${deviceId}`;
+
+/** The per-IP question cap; ASK_IP_DAILY_MAX overrides it (local end-to-end tests share one address). */
+function dailyMax(name: "ask" | "askIp"): number {
+  if (name === "ask") return LIMITS.ask.max;
+  const override = Number(process.env.ASK_IP_DAILY_MAX);
+  return Number.isInteger(override) && override > 0 ? override : LIMITS.askIp.max;
 }
 
 /** The client's IP as Vercel reports it (first x-forwarded-for entry), or "unknown". */
@@ -87,9 +100,9 @@ export function consume(name: LimitName, prev: RateState | null, now: number): {
     const retryAfterS = Math.ceil((1 - tokens) / refillPerMs / 1000);
     return { next: { ...state, weather: { tokens, at: now } }, result: { ok: false, retryAfterS } };
   }
-  const { max } = LIMITS.ask;
-  const count = state.ask?.count ?? 0;
-  if (count < max) return { next: { ...state, ask: { count: count + 1 } }, result: { ok: true, remaining: max - count - 1 } };
+  const max = dailyMax(name);
+  const count = state[name]?.count ?? 0;
+  if (count < max) return { next: { ...state, [name]: { count: count + 1 } }, result: { ok: true, remaining: max - count - 1 } };
   const retryAfterS = Math.ceil((nextNairobiMidnight(new Date(now)).getTime() - now) / 1000);
   return { next: state, result: { ok: false, retryAfterS } };
 }
@@ -111,7 +124,7 @@ const CONTENTION_CODES = new Set([8 /* RESOURCE_EXHAUSTED */, 10 /* ABORTED */])
 const CONTENTION_RETRY_S = 5;
 
 /**
- * Count one request against a limit for this IP. Fails open (allows the request) when IP_HASH_SALT is missing in
+ * Count one request against a limit for this IP (or device subject). Fails open (allows the request) when IP_HASH_SALT is missing in
  * production or Firestore cannot be reached, so an outage never locks visitors out; both are logged. Contention on
  * the visitor's own document fails closed: it only happens when one visitor sends many requests at once.
  */

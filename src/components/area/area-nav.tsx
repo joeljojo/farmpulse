@@ -1,7 +1,7 @@
 // The area tabs (mockup .tabbar and .bnav): a tab bar under the header on wide screens, a fixed bottom bar on phones
 // (five tabs; the rest are linked at the foot of the page there, ADR 0011 §5).
 // Links keep the area, the weather cell and the page choices (crop, stage, map period and view) from the URL.
-import { CalendarRange, CloudSunRain, Map as MapIcon, Sprout, Store, Wheat, type LucideIcon } from "lucide-react";
+import { CalendarRange, CloudSunRain, Map as MapIcon, Sparkles, Sprout, Store, Wheat, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { AREA_TABS, tabHref, type AreaTab } from "@/lib/places/href";
@@ -16,10 +16,11 @@ const ICONS: Record<AreaTab, LucideIcon> = {
   map: MapIcon,
   crops: Wheat,
   market: Store,
+  ask: Sparkles,
 };
 
-/** The phone bar's tabs (mockup .bnav; Ask joins in FP-5.4). */
-export const BOTTOM_TABS: readonly AreaTab[] = ["advice", "forecast", "season", "map", "market"];
+/** The phone bar's tabs (mockup .bnav). */
+export const BOTTOM_TABS: readonly AreaTab[] = ["advice", "forecast", "season", "market", "ask"];
 
 type Search = Record<string, string | string[] | undefined>;
 /** Without the URL yet (the instant shell), the tabs show as plain labels. */

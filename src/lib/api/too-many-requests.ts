@@ -5,12 +5,14 @@ import { fill, strings } from "@/lib/strings";
 
 type Limited = { ok: false; retryAfterS: number };
 
-export function tooManyRequests({ retryAfterS }: Limited, kind: "weather" | "ask"): NextResponse {
+export function tooManyRequests({ retryAfterS }: Limited, kind: "weather" | "ask" | "askNetwork"): NextResponse {
   const minutes = Math.ceil(retryAfterS / 60);
   const message =
     kind === "ask"
       ? strings.rateLimit.ask
-      : minutes <= 1
+      : kind === "askNetwork"
+        ? strings.rateLimit.askNetwork
+        : minutes <= 1
         ? strings.rateLimit.minute
         : fill(strings.rateLimit.weather, { minutes });
   return NextResponse.json(

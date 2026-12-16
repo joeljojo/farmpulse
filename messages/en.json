@@ -157,10 +157,12 @@
       "season": "Season",
       "map": "Map",
       "crops": "Crops",
-      "market": "Market"
+      "market": "Market",
+      "ask": "Ask"
     },
     "market": "Market prices",
-    "more": "More for this area"
+    "more": "More for this area",
+    "ask": "Ask"
   },
   "area": {
     "title": "Farm advice for {subcounty}",
@@ -179,7 +181,8 @@
   "rateLimit": {
     "weather": "You have looked up the weather many times in the last hour. Please try again in {minutes} minutes.",
     "ask": "You have asked 5 questions today, the daily limit. Please ask again tomorrow.",
-    "minute": "Please try again in a minute."
+    "minute": "Please try again in a minute.",
+    "askNetwork": "Many questions have come from your network today. Please ask again tomorrow."
   },
   "weather": {
     "loading": "Loading the weather…",
@@ -758,6 +761,37 @@
     "noMarkets": "No wholesale market has published prices in the last 12 months."
   },
   "ask": {
+    "title": "Ask FarmPulse",
+    "subtitle": "Answers use the weather for {subcounty}",
+    "metaTitle": "Ask FarmPulse about farming in {subcounty}, {county} County",
+    "metaDescription": "Ask about planting, spraying, irrigation or the weather in {subcounty}, {county} County. Answers use this area's forecast.",
+    "chatLabel": "Conversation with the FarmPulse assistant",
+    "empty": "Ask a question about your farm. The answer uses this week's forecast for {subcounty} and the advice for {crop}.",
+    "placeholder": "Ask about planting, spraying, irrigation, weather…",
+    "inputLabel": "Your question",
+    "send": "Send",
+    "you": "You",
+    "botLabel": "FarmPulse assistant · uses this week's forecast",
+    "thinking": "Thinking…",
+    "disclaimer": "AI-generated guidance. Check product rates with your agro-dealer or extension officer.",
+    "cut": "This answer was cut short. Ask again for a full answer.",
+    "thumbsUp": "Helpful",
+    "thumbsDown": "Not helpful",
+    "thanks": "Thanks for your feedback.",
+    "remaining": "{n} questions left today.",
+    "remainingOne": "1 question left today.",
+    "remainingNone": "No questions left today.",
+    "unavailable": "The assistant is not available right now. Please try again later.",
+    "error": "Something went wrong. Please try again.",
+    "suggestionsTitle": "Try asking",
+    "suggestions": [
+      "When should I plant beans?",
+      "Will it rain this weekend?",
+      "Is it a good time to top-dress my maize?",
+      "Is it safe to spray today?"
+    ],
+    "privacy": "No account needed. 5 questions per day per device. Questions and answers are kept for 90 days without your location, to improve FarmPulse.",
+    "cropNote": "Answers use the advice for {crop}. Change the crop on the Advice page.",
     "guard": {
       "empty": "Please type a question about farming or the weather.",
       "tooLong": "Please keep your question shorter (up to 400 characters).",

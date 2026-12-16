@@ -34,3 +34,12 @@ Status: **Accepted** (FP-2.4). Follows spec 1.4 point 4, spec 3.2 (`IP_HASH_SALT
 - So that rate-limit documents are deleted the next day (spec 2.7), turn on a **TTL policy** in the Firebase
   console: Firestore → TTL → collection group `rateLimits`, field `expireAt`. Each document's `expireAt` is the
   next Nairobi midnight. TTL deletes are free and count toward the normal delete quota.
+
+## 7. Update (FP-5.4, ADR 0011 §4)
+
+The AI limit is now **5 a day per device**, counted under the daily-salted hash of a random browser ID, plus **30 a
+day per IP address** (`ASK_IP_DAILY_MAX` overrides it). Both are `daily` counters in the same `rateLimits` documents
+and expire the same way.
+
+Owner action: add TTL policies on the field `expireAt` for the collection groups `aiAnswers` (1 day) and
+`aiFeedback` (90 days), as for `rateLimits`.

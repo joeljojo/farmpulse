@@ -24,6 +24,8 @@ export default defineConfig({
         command: process.env.CI ? `npm run start -- -p ${PORT}` : `npm run dev -- -p ${PORT}`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
+        // The Ask tests replay the recorded Gemini answer, and every test shares one IP address (ADR 0011 §4).
+        env: { GEMINI_MOCK: "1", ASK_IP_DAILY_MAX: "10000" },
         timeout: 240_000,
       },
 });

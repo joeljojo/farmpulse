@@ -27,7 +27,7 @@ test("Gatundu North's nearest market is in Nairobi, with four price cards and a 
   await expect(comparison.getByRole("table").getByRole("cell", { name: /\(your market\)$/ })).toBeVisible();
 });
 
-test("phones reach Crops from the foot of the page", async ({ page }, testInfo) => {
+test("phones reach Area map and Crops from the foot of the page", async ({ page }, testInfo) => {
   await page.goto(URL_MARKET);
   await expect(page.getByTestId("market")).toBeVisible({ timeout: 60_000 });
   const more = page.getByRole("navigation", { name: "More pages for this area" });
@@ -35,14 +35,14 @@ test("phones reach Crops from the foot of the page", async ({ page }, testInfo) 
     await expect(more).toBeHidden();
     return;
   }
-  await expect(more.getByRole("link")).toHaveText(["Crops"]);
+  await expect(more.getByRole("link")).toHaveText(["Area map", "Crops"]);
   await expect(more.getByRole("link", { name: "Crops" })).toHaveAttribute("href", /^\/crops\/kiambu\/gatundu-north\?lat=-0\.9&lon=36\.8/);
   await expect(page.getByRole("navigation", { name: "Area pages" }).filter({ visible: true }).getByRole("link")).toHaveText([
     "Advice",
     "Forecast",
     "Season",
-    "Map",
     "Market",
+    "Ask",
   ]);
 });
 

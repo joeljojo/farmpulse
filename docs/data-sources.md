@@ -147,3 +147,4 @@ Example, Gatundu North (-0.9, 36.8): long rains usually bring 254–403 mm and s
 | Safety | Harassment, hate speech, sexually explicit and dangerous content blocked at "medium and above". A blocked question or answer ends the stream with `blocked: true` |
 | Stream | Server-sent events separated by CRLF blank lines; each `data:` is JSON with `candidates[0].content.parts[].text`; the last has `finishReason` and token counts |
 | Adapter | `streamGemini()` in [src/lib/integrations/gemini.ts](../src/lib/integrations/gemini.ts): 30 s for the whole answer, one retry on 429/5xx before anything has streamed. Server-only; never called from the browser |
+| Caching | `aiAnswers/{hash}` for a day: the same question for the same cell, day, crop and stage (ADR 0011 §4). Questions and answers for feedback go in `aiFeedback`, 90 days, without location, IP or device |

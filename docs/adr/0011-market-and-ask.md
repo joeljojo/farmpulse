@@ -65,8 +65,32 @@ for lower. The arrow (▲ ▼ ●) and the words carry the meaning, so colour is
   1 in 8). The pipeline flags an answer that does not end like a sentence as "cut". The page says so and does not cache
   it, so asking again gets a fresh answer.
 
+## 4. Ask: limits, caching and what is stored (FP-5.4)
+
+- **5 questions a day per device (owner's choice).** Many Kenyan mobile users share an IP address (carrier NAT), so
+  counting by IP alone (ADR 0007) would let one person use up everyone's questions. The browser keeps a random ID in
+  localStorage (`fp-device-id`; no cookie, nothing personal). The server counts it under the same daily-salted HMAC
+  as IP addresses, `rateLimits/{date}_{hash("device:" + id)}`, and never stores the ID itself.
+- **A per-IP cap of 30 a day** stops a script that invents device IDs. The IP is counted first, then the device.
+  `ASK_IP_DAILY_MAX` overrides 30. It is for local end-to-end tests, where every test shares one address.
+- **Only real AI answers count.** The guard's fixed answers are free. A cached answer counts, because to the visitor
+  it is a question like any other.
+- **`aiAnswers/{hash}`**: an identical question (case and punctuation ignored) for the same cell, Nairobi day, crop,
+  stage and prompt version is answered from the cache for a day. Answers that were replaced or cut short are not
+  cached.
+- **`aiFeedback/{uuid}`**: every answered question is saved with its answer, the source, any flag, the prompt version,
+  `language: "en"` and the thumbs (null until given). No location, IP or device. Kept 90 days (`expireAt`). The
+  page says so next to the input box (spec 1.4). `POST /api/ask/feedback` only updates an existing record.
+- **Streaming.** `POST /api/ask` answers with server-sent events: `meta` (questions left), `text` chunks, `replace`, then
+  `done` (the feedback id) or `error`. Weather that cannot be loaded gives 503 before anything streams.
+- **Mocked stream for tests.** `GEMINI_MOCK=1` replays the recorded Gemini answer through the real SSE parser. It
+  never runs on Vercel (`VERCEL=1`), whatever the variable says. `playwright.config.ts` sets it for the server it
+  starts.
+- **No language toggle.** The mockup's English/Kiswahili switch is left out (ADR 0002), and the Kiswahili sample
+  question is replaced by an English one.
+
 ## 5. Phone tabs
 
-The tab bar has all the area pages, but the phone bar has room for five. It shows the mockup's five (Advice,
-Forecast, Season, Market, Ask) once Ask exists in FP-5.4. Until then Area map takes Ask's place. On phones,
+The tab bar has all the area pages, but the phone bar has room for five. It shows the mockup's five: Advice,
+Forecast, Season, Market and Ask. On phones,
 the tabs the bar leaves out are linked at the foot of every area page ("More for this area").
