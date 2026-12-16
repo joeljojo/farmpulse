@@ -34,6 +34,13 @@ describe("bundled boundary data (public/geo)", () => {
     expect(paths).toContain("kiambu/gatundu-north");
   });
 
+  it("carries the spelling fixes from the build script (Central Imenti, not Cental)", () => {
+    const fixed = { pcode: "KEN.012.008", name: "Central Imenti", slug: "central-imenti" };
+    expect(index.subcounties.find((s) => s.pcode === fixed.pcode)).toMatchObject(fixed);
+    expect(subcounties.features.find((f) => f.properties.pcode === fixed.pcode)?.properties).toMatchObject(fixed);
+    expect(JSON.stringify([index, subcounties])).not.toMatch(/cental/i);
+  });
+
   it("links every sub-county to a county that exists", () => {
     const pcodes = new Set(index.counties.map((c) => c.pcode));
     for (const s of index.subcounties) expect(pcodes).toContain(s.countyPcode);

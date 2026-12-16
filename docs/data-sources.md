@@ -42,6 +42,10 @@ mapshaper to:
 3. **Round coordinates to 0.001°** (about 110 m). Visitors are rounded to 0.1° (about 11 km), so this costs nothing.
 4. **Keep only codes and names**, and add URL slugs (`Murang'a` → `muranga`, `Gatundu North` → `gatundu-north`).
    Every `county/sub-county` path is unique.
+   **Spelling fixes:** the source spells one Meru sub-county (pcode `KEN.012.008`) "Cental Imenti". The script
+   corrects it to "Central Imenti" (`/advice/meru/central-imenti`), matching its neighbours North and South Imenti.
+   Fixes live in `NAME_FIXES`, keyed by pcode; the build fails if the source name changes, so a fix is never
+   applied to the wrong area.
 5. **Make label points** with mapshaper's `-points inner` on the full-detail shapes. The task calls these
    "centroids". An inner point is used instead because it always lies inside the area, while a true centroid can
    fall in the sea or a lake for coastal and lakeside areas such as Mombasa, Lamu and Kisumu.

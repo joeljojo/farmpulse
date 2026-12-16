@@ -34,6 +34,14 @@ const KEEP = { counties: "6%", subcounties: "5%" };
 // 0.001° ≈ 110 m: far finer than the 0.1° (≈ 11 km) grid the app rounds visitors to.
 const PRECISION = "0.001";
 const round3 = (n) => Math.round(n * 1000) / 1000;
+// Spelling mistakes in the source names, keyed by pcode (docs/data-sources.md). Fixed before slugs are made.
+const NAME_FIXES = { "KEN.012.008": { from: "Cental Imenti", to: "Central Imenti" } };
+const subcountyName = (pcode, name) => {
+  const fix = NAME_FIXES[pcode];
+  if (!fix) return name;
+  if (name !== fix.from) throw new Error(`NAME_FIXES ${pcode}: expected "${fix.from}", got "${name}"`);
+  return fix.to;
+};
 
 function slugify(name) {
   return name
@@ -81,8 +89,8 @@ const subcountyPoints = await points("admin2.json", "adm2_pcode,adm2_name,adm1_p
 const countyProps = (p) => ({ pcode: p.adm1_pcode, name: p.adm1_name, slug: slugify(p.adm1_name) });
 const subcountyProps = (p) => ({
   pcode: p.adm2_pcode,
-  name: p.adm2_name,
-  slug: slugify(p.adm2_name),
+  name: subcountyName(p.adm2_pcode, p.adm2_name),
+  slug: slugify(subcountyName(p.adm2_pcode, p.adm2_name)),
   countyPcode: p.adm1_pcode,
   county: p.adm1_name,
   countySlug: slugify(p.adm1_name),
