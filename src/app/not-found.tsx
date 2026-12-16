@@ -18,7 +18,7 @@ export default function NotFound() {
         <p className="text-muted-foreground">{t.body}</p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-ring"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-ring"
         >
           <MapPin className="size-4" aria-hidden />
           {t.action}

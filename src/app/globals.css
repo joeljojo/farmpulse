@@ -37,7 +37,7 @@
   --accent-foreground: #18241d;
   --destructive: #b42318;
   --border: #e2e8de;
-  --input: #c9d3c4;
+  --input: #e2e8de; /* mockup --line */
   /* Focus ring uses Deep Leaf: Amber on Field Mist is below 3:1 for a focus indicator. */
   --ring: var(--deep-leaf);
   --radius: 0.5rem;
@@ -114,7 +114,7 @@
   --accent-foreground: #e8efea;
   --destructive: #f2766b;
   --border: #24352b;
-  --input: #3a4d42;
+  --input: #24352b; /* mockup --line */
   --ring: #6fb58c;
 
   --sidebar: var(--deep-leaf);
