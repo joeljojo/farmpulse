@@ -74,7 +74,7 @@ const baseUrl = () => process.env.OPEN_METEO_BASE_URL || DEFAULT_BASE;
 /** Only grid-rounded coordinates ever leave the server (CLAUDE.md rule 3). */
 function assertGridCell({ lat, lon }: Cell) {
   if (roundToGrid(lat) !== lat || roundToGrid(lon) !== lon) {
-    throw new RangeError("Forecasts are fetched for 0.1° grid cells only");
+    throw new RangeError("Open-Meteo is only asked about 0.1° grid cells");
   }
 }
 
@@ -151,4 +151,61 @@ export async function forecast(cell: Cell, options: ForecastOptions = {}): Promi
   return toWeatherBundle(cell, body, now);
 }
 
-export const openMeteo = { forecast };
+// ---------------------------------------------------------------------------------------------------------------
+// Archive (FP-2.3): 1991–2020 daily rain and daily soil means for the normals. One request, about 330 KB.
+// ADR 0001: daily soil means instead of the spec's hourly series (D1), and a 60 s timeout (D2).
+
+const ARCHIVE_BASE = "https://archive-api.open-meteo.com";
+export const NORMALS_PERIOD = { start: "1991-01-01", end: "2020-12-31" } as const;
+export const ARCHIVE_DAILY_VARIABLES = [
+  "precipitation_sum",
+  "soil_moisture_0_to_7cm_mean",
+  "soil_moisture_7_to_28cm_mean",
+] as const;
+
+const archiveResponseSchema = z.object({
+  latitude: z.number(),
+  longitude: z.number(),
+  elevation: z.number().nullable().optional(),
+  timezone: z.literal(TIMEZONE),
+  daily: columns(ARCHIVE_DAILY_VARIABLES),
+});
+
+export type ArchiveDay = { date: string; rainMm: number | null; soilMoisture0to28: number | null };
+export type Archive = {
+  gridPoint: { lat: number; lon: number; elevationM: number | null };
+  days: ArchiveDay[];
+};
+
+export function archiveUrl({ lat, lon }: Cell, base = ARCHIVE_BASE): string {
+  const params = new URLSearchParams({
+    latitude: lat.toFixed(1),
+    longitude: lon.toFixed(1),
+    start_date: NORMALS_PERIOD.start,
+    end_date: NORMALS_PERIOD.end,
+    daily: ARCHIVE_DAILY_VARIABLES.join(","),
+    timezone: TIMEZONE,
+  });
+  return `${base}/v1/archive?${params}`;
+}
+
+/**
+ * Daily rain and 0–28 cm soil moisture for 1991–2020 at one grid cell. 60 s timeout and 2 retries: a cold
+ * 30-year request can take over a minute, and the retry is then fast (ADR 0001 §3).
+ */
+export async function archive(cell: Cell, options: Omit<ForecastOptions, "now"> = {}): Promise<Archive> {
+  assertGridCell(cell);
+  const { baseUrl: base, timeoutMs = 60_000, retries = 2, ...rest } = options;
+  const body = await fetchJson(archiveUrl(cell, base), archiveResponseSchema, { timeoutMs, retries, ...rest });
+  const d = body.daily;
+  return {
+    gridPoint: { lat: body.latitude, lon: body.longitude, elevationM: body.elevation ?? null },
+    days: d.time.map((date, i) => ({
+      date,
+      rainMm: d.precipitation_sum[i],
+      soilMoisture0to28: soil0to28(d.soil_moisture_0_to_7cm_mean[i], d.soil_moisture_7_to_28cm_mean[i]),
+    })),
+  };
+}
+
+export const openMeteo = { forecast, archive };

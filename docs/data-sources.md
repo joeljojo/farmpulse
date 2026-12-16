@@ -81,3 +81,28 @@ with its sub-county ("Gatura · Gatanga, Murang'a County").
 
 The model's grid point differs from the cell (for -0.9, 36.8 it answers -0.879, 36.792); the cell stays the cache
 key. Hourly soil values are `null` for the last ~20 hours of day 16, so every forecast value may be `null`.
+
+## Open-Meteo historical archive (1991–2020 normals)
+
+| | |
+|---|---|
+| API | `GET https://archive-api.open-meteo.com/v1/archive?start_date=1991-01-01&end_date=2020-12-31&daily=precipitation_sum,soil_moisture_0_to_7cm_mean,soil_moisture_7_to_28cm_mean&timezone=Africa/Nairobi` |
+| Data | ERA5 / ERA5-Land reanalysis, served by Open-Meteo. About 330 KB per cell; a cold request can take over a minute, so the adapter waits 60 s and retries twice (ADR 0001 D2) |
+| Licence | **CC BY 4.0** (Open-Meteo); ERA5 contains modified Copernicus Climate Change Service information |
+| Caching | Computed once per cell and kept in `normals/{cellId}` forever (about 6 KB). A new `NORMALS_VERSION` recomputes them |
+| Code | [src/lib/weather/normals.ts](../src/lib/weather/normals.ts), with season arithmetic in [src/lib/advice/season.ts](../src/lib/advice/season.ts) and thresholds in [src/lib/advice/rules.config.ts](../src/lib/advice/rules.config.ts) |
+
+What is computed, for each of the 30 years:
+
+- **Cumulative rain** from the season start (long rains 1 March, short rains 1 October, 92 days each), then the
+  25th, 50th and 75th percentile for each day of the season. The band between the 25th and 75th is the "normal
+  range (middle half of 1991–2020)" on the season chart.
+- **Onset** by the spec 2.6 rule: the first day from the season start whose 3 days bring at least 20 mm, with no
+  run of 10 or more dry days (< 1 mm) in the 30 days after it. Years where the rains never start within the season
+  are kept as "no onset". The usual onset is the 25th–75th percentile of the onset day.
+- **Longest dry spell** in the season, as quartiles.
+- **Rainy days** (≥ 1 mm) in each calendar month: mean and quartiles.
+- **Soil moisture**, daily 0–28 cm weighted mean: the tercile limits (Dry / Moist / Wet) and the observed range.
+
+Example, Gatundu North (-0.9, 36.8): long rains usually bring 254–403 mm and start around 24 March; short rains
+154–338 mm, starting around 22 October (no onset in 5 of 30 years); April has the most rainy days (about 23).
