@@ -181,5 +181,48 @@
       "day": "1 day ago",
       "days": "{n} days ago"
     }
+  },
+  "crops": {
+    "label": "Advice for:",
+    "stageLabel": "Stage:",
+    "stageWeeks": "{stage} ({from}–{to} weeks)",
+    "names": {
+      "maize": "Maize",
+      "beans": "Beans",
+      "tomatoes": "Tomatoes",
+      "kale": "Kale",
+      "potatoes": "Potatoes",
+      "any": "Any crop"
+    },
+    "lower": {
+      "maize": "maize",
+      "beans": "beans",
+      "tomatoes": "tomatoes",
+      "kale": "kale",
+      "potatoes": "potatoes",
+      "any": "any crop"
+    },
+    "stages": {
+      "planted": "Just planted",
+      "growing": "Growing",
+      "flowering": "Flowering",
+      "harvest": "Near harvest"
+    },
+    "sprayNotes": {
+      "maize": "For fall armyworm, spray into the leaf funnel early in the morning or late in the afternoon.",
+      "beans": "Spray when the leaves are dry, and avoid flowering plants while bees are working.",
+      "tomatoes": "Spray a protective fungicide before long wet spells, and reach the underside of the leaves.",
+      "kale": "Keep the waiting time on the label between spraying and picking leaves.",
+      "potatoes": "Protect the crop against late blight before a wet spell, not after it.",
+      "any": "Read the label, wear protection and keep the waiting time before harvest."
+    },
+    "diseaseNotes": {
+      "maize": "Long wet spells favour grey leaf spot and northern leaf blight.",
+      "beans": "Wet weather spreads angular leaf spot, anthracnose and rust. Stay out of the field while the leaves are wet.",
+      "tomatoes": "Late blight spreads fast in cool, wet weather. Remove infected leaves early.",
+      "kale": "Black rot and downy mildew spread in wet weather. Avoid watering over the leaves.",
+      "potatoes": "Late blight is the main risk in cool, wet weather. Look for dark, wet patches on the leaves.",
+      "any": "Wet, humid weather helps leaf diseases spread. Check your crops often."
+    }
   }
 }
