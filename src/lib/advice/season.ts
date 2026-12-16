@@ -23,6 +23,39 @@ export function seasonStart(key: SeasonKey, year: number): string {
   return `${year}-${String(startMonth).padStart(2, "0")}-${String(startDay).padStart(2, "0")}`;
 }
 
+/** The season a date falls in (start to start + lengthDays − 1), or null between seasons. */
+export function currentSeason(date: string): { key: SeasonKey; start: string; dayIndex: number } | null {
+  const year = Number(date.slice(0, 4));
+  for (const key of Object.keys(rulesConfig.seasons) as SeasonKey[]) {
+    const start = seasonStart(key, year);
+    const dayIndex = daysBetween(start, date);
+    if (dayIndex >= 0 && dayIndex < rulesConfig.seasons[key].lengthDays) return { key, start, dayIndex };
+  }
+  return null;
+}
+
+/** The next season to start after a date, and its first day. */
+export function nextSeason(date: string): { key: SeasonKey; start: string } {
+  const year = Number(date.slice(0, 4));
+  const candidates = (Object.keys(rulesConfig.seasons) as SeasonKey[])
+    .flatMap((key) => [year, year + 1].map((y) => ({ key, start: seasonStart(key, y) })))
+    .filter((s) => s.start > date)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return candidates[0];
+}
+
+/**
+ * Whether this season's rains have started by `today` (spec 2.6 onset rule), from the season's rain so far followed by
+ * the forecast. Returns the onset date or null. Onsets after today do not count yet.
+ */
+export function seasonOnset(days: readonly RainDay[], seasonStartDate: string, today: string): string | null {
+  const from = days.findIndex((d) => d.date >= seasonStartDate);
+  const to = days.findIndex((d) => d.date === today);
+  if (from < 0 || to < 0 || from > to) return null;
+  const i = findOnset(days, from, to);
+  return i === null ? null : days[i].date;
+}
+
 export const isDryDay = (mm: number | null) => mm !== null && mm < rulesConfig.dryDayMm;
 export const isRainyDay = (mm: number | null) => mm !== null && mm >= rulesConfig.dryDayMm;
 

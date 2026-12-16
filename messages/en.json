@@ -224,5 +224,47 @@
       "potatoes": "Late blight is the main risk in cool, wet weather. Look for dark, wet patches on the leaves.",
       "any": "Wet, humid weather helps leaf diseases spread. Check your crops often."
     }
+  },
+  "advice": {
+    "seasons": {
+      "long": "long rains",
+      "short": "short rains"
+    },
+    "reasons": {
+      "plant": {
+        "outOfSeason": "It is between rainy seasons. Wait for the {season} to start before planting.",
+        "notStarted": "The {season} have not started here yet. Wait for 20 mm over 3 days with no long dry spell after it.",
+        "drySpell": "A dry spell of {days} days is forecast. Seed planted now could dry out.",
+        "heavyRain": "Heavy rain ({mm} mm) is due on {day} and could wash out seed. Plant before it, or wait until after.",
+        "dryGap": "A dry gap of {days} days is forecast. Plant only if you can water the seedlings.",
+        "soilDry": "The rains have started, but the soil is still dry. Wait for more rain before planting.",
+        "soilUnknown": "The rains have started. We are still working out how wet the soil is here, so check it by hand first.",
+        "good": "The rains have started and the soil is {soil}. No long dry spell is forecast."
+      },
+      "irrigate": {
+        "notNeeded": "Not needed. About {rain} mm of useful rain is expected this week, more than the crop will use (≈ {use} mm).",
+        "topUp": "Top up {gap} mm this week. Rain will cover most of the {use} mm the crop will use.",
+        "irrigate": "Irrigate {gap} mm this week. Rain will cover less than half of the {use} mm the crop will use."
+      },
+      "spray": {
+        "good": "Best: {days}. Light wind and no rain for 24 hours.",
+        "windy": "Only windy spells (15–20 km/h) in the next 3 days. If you must spray, use the calmest hours.",
+        "showery": "Calm spells, but rain follows within a day and could wash the spray off.",
+        "avoid": "Too windy or too wet to spray in the next 3 days."
+      },
+      "harvest": {
+        "good": "{run} dry days in a row are expected. A good time to dry grain.",
+        "twoDry": "Only 2 dry days in a row in the next 5. Dry grain under cover, or be ready to move it.",
+        "wet": "Rain on {rainy} of the next 5 days. Delay drying grain in the open."
+      },
+      "fertilise": {
+        "heavyRain": "Don’t apply fertiliser: about {rain} mm of rain is due in the next 48 hours and could wash it away.",
+        "lightRain": "Light rain ({rain} mm) is expected in the next 48 hours. Apply only if the soil is not waterlogged.",
+        "soilDry": "The soil is dry. Fertiliser works best after rain, once the soil is moist.",
+        "soilWet": "The soil is wet. Wait for it to drain so the fertiliser is not washed away.",
+        "soilUnknown": "No rain is due in the next 48 hours. Check that the soil is moist before applying fertiliser.",
+        "good": "The soil is moist and no rain is due in the next 48 hours: a good time to apply fertiliser."
+      }
+    }
   }
 }
