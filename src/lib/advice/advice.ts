@@ -129,7 +129,7 @@ export function change(last: number | null, next: number | null, similar: number
 }
 
 /** A contiguous daily rain series from `from` to the last forecast day; unknown days are null. */
-function rainSeries(from: string, bundle: WeatherBundle, recent: RecentRainDays | null): RainDay[] {
+export function rainSeries(from: string, bundle: WeatherBundle, recent: RecentRainDays | null): RainDay[] {
   const byDate = new Map<string, number | null>();
   for (const d of recent?.days ?? []) byDate.set(d.date, d.rainMm);
   for (const d of bundle.daily) byDate.set(d.date, d.rainMm); // the bundle is newer
@@ -137,6 +137,11 @@ function rainSeries(from: string, bundle: WeatherBundle, recent: RecentRainDays 
   const out: RainDay[] = [];
   for (let date = from; date <= last; date = addDays(date, 1)) out.push({ date, rainMm: byDate.get(date) ?? null });
   return out;
+}
+
+/** Below, inside or above the middle half (p25–p75) of 1991–2020. */
+export function rangeStatus(value: number, range: { p25: number; p75: number }): "below" | "normal" | "above" {
+  return value < range.p25 ? "below" : value > range.p75 ? "above" : "normal";
 }
 
 function seasonView(today: string, bundle: WeatherBundle, recent: RecentRainDays | null, normals: Normals | null) {
@@ -160,14 +165,7 @@ function seasonView(today: string, bundle: WeatherBundle, recent: RecentRainDays
   const curve = normals?.seasons[season.key].cumulativeRainMm;
   const at = (xs: number[]) => xs[Math.min(season.dayIndex, xs.length - 1)];
   const normal = curve ? { p25: at(curve.p25), p50: at(curve.p50), p75: at(curve.p75) } : null;
-  const status =
-    normal && rainSoFarMm !== null
-      ? rainSoFarMm < normal.p25
-        ? "below"
-        : rainSoFarMm > normal.p75
-          ? "above"
-          : "normal"
-      : null;
+  const status = normal && rainSoFarMm !== null ? rangeStatus(rainSoFarMm, normal) : null;
   const top = Math.max(curve ? curve.p75[curve.p75.length - 1] : 0, rainSoFarMm ?? 0, 100);
   const scaleMaxMm = Math.ceil((top * 1.1) / 100) * 100;
 

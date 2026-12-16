@@ -441,7 +441,8 @@
         "p25": "Normal, low end",
         "p50": "Normal, middle",
         "p75": "Normal, high end"
-      }
+      },
+      "details": "Details"
     }
   },
   "dates": {
@@ -519,5 +520,106 @@
     },
     "at": "around {time} {day}",
     "unavailable": "The forecast does not reach today yet."
+  },
+  "season": {
+    "title": "Season outlook",
+    "subtitle": "{season} {year} · {subcounty}",
+    "subtitleNext": "Next: {season} {year} · {subcounty}",
+    "metaTitle": "Season outlook for {subcounty}, {county} County",
+    "metaDescription": "This rainy season in {subcounty}, {county} County against the normal range for 1991–2020: when the rains started, rain so far, dry spells and planting windows.",
+    "mm": "{mm} mm",
+    "days": "{n} days",
+    "day": "1 day",
+    "kpi": {
+      "onset": "Rains started",
+      "onsetNext": "Rains usually start",
+      "notYet": "Not yet",
+      "rain": "Rain so far",
+      "rainNext": "A normal season brings",
+      "spell": "Longest dry spell so far",
+      "spellNext": "Usual longest dry spell",
+      "unknown": "Not available",
+      "pending": "Normal range coming soon"
+    },
+    "onsetStatus": {
+      "early": "Earlier than usual (usual: {from}–{to})",
+      "normal": "About normal (usual: {from}–{to})",
+      "late": "Later than usual (usual: {from}–{to})",
+      "notYet": "Usually {from}–{to}",
+      "lateNotYet": "Later than usual (usual: {from}–{to})",
+      "usual": "Usually starts by {mid}"
+    },
+    "rainStatus": {
+      "below": "Below the normal range ({p25}–{p75} mm)",
+      "normal": "Normal range {p25}–{p75} mm",
+      "above": "Above the normal range ({p25}–{p75} mm)",
+      "total": "Middle half of 1991–2020"
+    },
+    "spellStatus": {
+      "shorter": "Shorter than usual ({days} days)",
+      "normal": "About usual ({days} days)",
+      "longer": "Longer than usual ({days} days)",
+      "usual": "Middle of 1991–2020"
+    },
+    "chart": {
+      "title": "Is this season wetter or drier than normal?",
+      "titleNext": "How much rain does a normal {season} season bring?",
+      "unit": "Rain added up since {start}, mm",
+      "thisSeason": "This season",
+      "thisSeasonLabel": "This season {mm} mm",
+      "normalLabel": "Normal {mm} mm",
+      "band": "Normal range (middle half of 1991–2020)",
+      "median": "Dashed: typical year",
+      "plain": "In plain words:",
+      "columns": {
+        "date": "Date",
+        "observed": "This season (mm)",
+        "p25": "Normal, low end (mm)",
+        "p50": "Typical (mm)",
+        "p75": "Normal, high end (mm)"
+      }
+    },
+    "caption": {
+      "below": "less rain than normal for {when}: {mm} mm so far, against a usual {p25}–{p75} mm.",
+      "normal": "rain is about normal for {when}: {mm} mm so far, within the usual {p25}–{p75} mm.",
+      "above": "more rain than normal for {when}: {mm} mm so far, against a usual {p25}–{p75} mm.",
+      "next7": "About {mm} mm more is forecast for the next 7 days.",
+      "next7Dry": "The next 7 days look dry.",
+      "pending": "we are still working out the normal range for this spot. Check again in a few minutes.",
+      "unknown": "this season's rain is not available right now.",
+      "between": "the {season} usually start between {from} and {to}, and a normal season brings {p25}–{p75} mm.",
+      "betweenNoOnset": "a normal {season} season brings {p25}–{p75} mm."
+    },
+    "when": {
+      "early": "early {month}",
+      "mid": "mid-{month}",
+      "late": "late {month}"
+    },
+    "rainyDays": {
+      "title": "Rainy days per month: this year vs normal",
+      "thisYear": "This year",
+      "normal": "Normal",
+      "partial": "*{month} so far + forecast",
+      "notYet": "not yet",
+      "rowLabel": "{month}: {observed} rainy days this year, {normal} normally",
+      "caption": "A rainy day has {mm} mm of rain or more.",
+      "columns": {
+        "month": "Month",
+        "thisYear": "This year (days)",
+        "normal": "Normal (days)"
+      },
+      "more": "More rainy days than normal in {months}.",
+      "fewer": "Fewer rainy days than normal in {months}.",
+      "same": "About the usual number of rainy days in {months}."
+    },
+    "windows": {
+      "title": "Planting windows ({season} {year})",
+      "window": "Plant when the rains start, usually {from}–{to}",
+      "windowUnknown": "Plant when the rains start",
+      "length": "About {months} months from planting to harvest",
+      "lengthDays": "About {days} days from planting to harvest",
+      "note": "FarmPulse shows “Rains have started” when {mm} mm falls over {days} days with no long dry spell forecast."
+    },
+    "source": "Open-Meteo; normal range from 1991–2020 at this spot"
   }
 }

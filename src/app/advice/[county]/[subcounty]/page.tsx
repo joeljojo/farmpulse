@@ -21,7 +21,7 @@ import { WeatherStatus } from "@/components/weather/weather-status";
 import { buildAdvice, TodayMissingError, type Advice } from "@/lib/advice/advice";
 import { cellId } from "@/lib/advice/grid";
 import { allAreaParams, findSubcounty } from "@/lib/places/area";
-import { adviceHref, cropChoice } from "@/lib/places/href";
+import { adviceHref, areaHref, cropChoice } from "@/lib/places/href";
 import { fill, strings } from "@/lib/strings";
 import { loadAreaWeather, type AreaWeather as AreaWeatherState } from "@/lib/weather/area-weather";
 import { getNormals, peekNormals } from "@/lib/weather/normals";
@@ -100,7 +100,7 @@ async function AreaAdvice(props: AreaPageProps) {
           </div>
           <div className="grid gap-4 min-[821px]:grid-cols-2">
             <CompareCard advice={advice} />
-            <SeasonCard advice={advice} />
+            <SeasonCard advice={advice} detailsHref={areaHref("season", link, { crop, stage })} />
           </div>
         </div>
       )}

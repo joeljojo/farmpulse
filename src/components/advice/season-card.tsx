@@ -1,4 +1,6 @@
 // "Season so far" mini-meter (mockup .meter): rain since the season start against the middle half of 1991–2020.
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { TableView } from "@/components/charts/table-view";
 import type { Advice, SeasonView } from "@/lib/advice/advice";
 import { mmText } from "@/lib/advice/reason-text";
@@ -33,11 +35,25 @@ function Between({ season }: { season: Extract<SeasonView, { kind: "between" }> 
   );
 }
 
-export function SeasonCard({ advice }: { advice: Advice }) {
+/** "Details →" to the season page (mockup). */
+function Details({ href }: { href: string }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-1 rounded-sm font-semibold text-link focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      {t.details}
+      <ArrowRight className="size-[13px]" aria-hidden />
+    </Link>
+  );
+}
+
+export function SeasonCard({ advice, detailsHref }: { advice: Advice; detailsHref: string }) {
   const season = advice.season;
+  const aside = <Details href={detailsHref} />;
   if (season.kind === "between") {
     return (
-      <Panel title={t.title} labelledBy="season-title">
+      <Panel title={t.title} aside={aside} labelledBy="season-title">
         <Between season={season} />
       </Panel>
     );
@@ -52,7 +68,7 @@ export function SeasonCard({ advice }: { advice: Advice }) {
   ].filter(Boolean);
 
   return (
-    <Panel title={t.title} labelledBy="season-title">
+    <Panel title={t.title} aside={aside} labelledBy="season-title">
       <div className="my-1 flex items-center gap-3">
         <span className="num text-[30px] font-bold tracking-[-0.02em]" data-testid="season-so-far">
           {soFar === null ? "–" : fill(t.mm, { mm: mmText(soFar) })}

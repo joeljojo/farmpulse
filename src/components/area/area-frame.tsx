@@ -30,7 +30,8 @@ type FrameProps = AreaPageProps & {
   tab: AreaTab;
   /** The h1; known from the path alone, so it shows before the coordinates are checked. */
   title: (names: Names) => string;
-  subtitle: (area: AreaView) => string;
+  /** May be async, e.g. to read the clock after io() (the season page names today's season). */
+  subtitle: (area: AreaView) => string | Promise<string>;
   /** A control on the right of the heading (the advice page's "Change location"). */
   action?: ReactNode;
   children: ReactNode;
@@ -57,7 +58,7 @@ async function Subtitle({ tab, params, searchParams, subtitle }: AreaPageProps &
   return (
     <>
       <p className="mt-1 text-muted-foreground" data-testid="area-subtitle">
-        {subtitle(area)}
+        {await subtitle(area)}
       </p>
       <RememberArea
         area={{

@@ -35,6 +35,19 @@ as tabs of one area. The spec and task list leave a few points open:
 5. **Prerendering.** The advice page keeps all 290 sub-counties. The other tabs prerender only the popular areas'
    shells (the home page's towns); every other area renders on its first visit. The shell is the same for every area
    apart from the names, so the cost is one server render per new area and tab.
+6. **Season page readings** (FP-4.2). All comparisons use the cell's 1991–2020 normals (FP-2.3) and the season's rain
+   from ADR 0009, so the page agrees with the advice page's season card:
+   - *Rains started*: the onset day against the quartiles of the usual onset day. Before p25 is "earlier than usual",
+     after p75 "later than usual", otherwise "about normal". With no onset yet after p75, it says "later than usual".
+   - *Rain so far*: below, inside or above p25–p75 of the rain added up to this day of the season.
+   - *Longest dry spell so far*: completed days only (today's rain may still fall), against the quartiles of the
+     whole season's longest dry spell. The label says "so far".
+   - *Rainy days per month*: days with 1 mm or more. The month in progress counts the past days and then the forecast
+     days, marked "so far + forecast". The normal is the median for that month.
+   - *Planting windows*: the current season until its usual onset window (p75) has passed, then the next season. The
+     window is the usual onset quartiles. The time to harvest is the sum of the crop's FAO-56 stage lengths.
+   - *Between seasons*: the next season's band (no line yet), its usual onset, its normal total and its usual longest
+     dry spell. No rainy-days chart.
 
 ## Consequences
 
