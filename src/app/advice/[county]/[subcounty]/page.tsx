@@ -1,20 +1,34 @@
 // Advice page for one area (FP-1.5): /advice/{county}/{sub-county}?lat=&lon=.
 // The path names the area and is prerendered for all 290 sub-counties; lat/lon (the weather cell) are read per
 // request. All URL data is read inside <Suspense>, so a navigation shows the page frame at once (instant shell).
-// The weather's freshness shows above the content (FP-2.5); the advice itself arrives in Phase 3.
-import { Info, MapPin } from "lucide-react";
+// The advice (FP-3.5) is worked out per request from the cached weather, normals and season rain; its crop and stage
+// are URL parameters too. A missing normals record is computed after the response, so the page never waits for it.
+import { MapPin } from "lucide-react";
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { after } from "next/server";
 import { Suspense } from "react";
+import { CompareCard } from "@/components/advice/compare-card";
+import { CropBar } from "@/components/advice/crop-bar";
+import { JobsCard } from "@/components/advice/jobs-card";
+import { RainChart } from "@/components/advice/rain-chart";
+import { SeasonCard } from "@/components/advice/season-card";
+import { SoilCard } from "@/components/advice/soil-card";
+import { TodayCard } from "@/components/advice/today-card";
+import { WarningBars } from "@/components/advice/warning-bars";
 import { AppHeader } from "@/components/app-header";
 import { RememberArea } from "@/components/location-picker/last-area";
 import { WeatherStatus } from "@/components/weather/weather-status";
+import { buildAdvice, TodayMissingError, type Advice } from "@/lib/advice/advice";
 import { cellId } from "@/lib/advice/grid";
 import { allAreaParams, findSubcounty, resolveArea } from "@/lib/places/area";
-import { adviceHref } from "@/lib/places/href";
+import { adviceHref, cropChoice } from "@/lib/places/href";
 import { fill, strings } from "@/lib/strings";
-import { loadAreaWeather } from "@/lib/weather/area-weather";
+import { loadAreaWeather, type AreaWeather as AreaWeatherState } from "@/lib/weather/area-weather";
+import { getNormals, peekNormals } from "@/lib/weather/normals";
+import { getRecentRain } from "@/lib/weather/recent-rain";
 
 const t = strings.area;
 
@@ -69,20 +83,67 @@ async function AreaDetails({
   );
 }
 
-/** The area's weather, or how old it is and why (FP-2.5). Redirects and unknown areas are AreaDetails' job. */
-async function AreaWeather({ params, searchParams }: AreaProps) {
+/** Works out the advice, or null if the forecast does not reach today (a copy too old to use). */
+function adviceFor(weather: AreaWeatherState, input: Omit<Parameters<typeof buildAdvice>[0], "bundle">): Advice | null {
+  if (weather.kind !== "ok") return null;
+  try {
+    return buildAdvice({ ...input, bundle: weather.result.bundle });
+  } catch (error) {
+    if (error instanceof TodayMissingError) return null;
+    throw error;
+  }
+}
+
+/** Crop bar, weather freshness, warnings and the advice cards (FP-3.5). Redirects and unknown areas are AreaDetails' job. */
+async function AreaAdvice({ params, searchParams }: AreaProps) {
   const { county, subcounty } = await params;
-  const resolved = await resolveArea(county, subcounty, await searchParams);
+  const search = await searchParams;
+  const resolved = await resolveArea(county, subcounty, search);
   if (resolved.kind !== "ok") return null;
   const { area } = resolved;
-  const weather = await loadAreaWeather(cellId(area.lat, area.lon));
-  const retryHref = adviceHref({
-    countySlug: area.county.slug,
-    subcountySlug: area.subcounty.slug,
-    lat: area.lat,
-    lon: area.lon,
-  });
-  return <WeatherStatus weather={weather} retryHref={retryHref} />;
+  const link = { countySlug: area.county.slug, subcountySlug: area.subcounty.slug, lat: area.lat, lon: area.lon };
+  const { crop, stage } = cropChoice(search);
+  const id = cellId(area.lat, area.lon);
+
+  // Everything below reads the clock (cache ages, "today"): per request, never in the prerendered shell.
+  await io();
+  const [weather, normals, recentRain] = await Promise.all([loadAreaWeather(id), peekNormals(id), getRecentRain(id)]);
+  if (!normals) {
+    // The first visit to a cell computes its 1991–2020 normals (26–90 s) after the response is sent.
+    after(() =>
+      getNormals(id).catch((error: unknown) =>
+        console.error(`normals/${id}: compute failed`, error instanceof Error ? error.message : error),
+      ),
+    );
+  }
+
+  const advice = adviceFor(weather, { now: new Date(), crop, stage, normals, recentRain });
+  const retryHref = adviceHref(link, { crop, stage });
+  return (
+    <>
+      <CropBar area={link} crop={crop} stage={stage} />
+      <div className="mb-4">
+        <WeatherStatus weather={advice ? weather : { kind: "unavailable" }} retryHref={retryHref} />
+      </div>
+      {advice && (
+        <div className="flex flex-col gap-4" data-testid="advice">
+          <WarningBars warnings={advice.warnings} today={advice.today} />
+          <div className="grid gap-4 min-[821px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <TodayCard advice={advice} />
+            <JobsCard advice={advice} />
+          </div>
+          <div className="grid gap-4 min-[821px]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <RainChart advice={advice} />
+            <SoilCard advice={advice} />
+          </div>
+          <div className="grid gap-4 min-[821px]:grid-cols-2">
+            <CompareCard advice={advice} />
+            <SeasonCard advice={advice} />
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 type AreaProps = Pick<PageProps<"/advice/[county]/[subcounty]">, "params" | "searchParams">;
@@ -132,20 +193,9 @@ export default function AdvicePage({ params, searchParams }: PageProps<"/advice/
           </Link>
         </div>
 
-        <div className="mb-4">
-          <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.weather.loading}</p>}>
-            <AreaWeather params={params} searchParams={searchParams} />
-          </Suspense>
-        </div>
-
-        <section className="rounded-xl border border-border bg-card p-[18px]">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <Info className="size-4 text-info" aria-hidden />
-            {t.comingTitle}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">{t.comingBody}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{t.shareHint}</p>
-        </section>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.weather.loading}</p>}>
+          <AreaAdvice params={params} searchParams={searchParams} />
+        </Suspense>
       </main>
     </div>
   );

@@ -88,6 +88,8 @@ for (const theme of ["light", "dark"] as const) {
 
     await page.goto(URL_GN);
     await expectGatunduNorth(page);
+    // Check the whole page: the advice, or the card that says the weather is unavailable.
+    await expect(page.getByTestId("advice").or(page.getByTestId("weather-unavailable"))).toBeVisible({ timeout: 60_000 });
     await expectNoAxeViolations(page);
     await page.screenshot({ path: testInfo.outputPath(`advice-${theme}.png`), fullPage: true });
   });

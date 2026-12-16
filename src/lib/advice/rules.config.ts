@@ -61,6 +61,9 @@ export const rulesConfig = {
     fungal: { humidityPct: 85, minHours: 10, fromC: 15, toC: 25, minDays: 3 },
     severity: ["heavyRain", "strongWind", "heat", "drySpell", "cold", "fungal"],
   },
+
+  /** "Next 7 days vs last 7 days": differences smaller than these read as "Similar". Display only. */
+  compare: { similarRainMm: 5, similarRainyDays: 1, similarTempC: 1 },
 } as const;
 
 export type WarningKey = (typeof rulesConfig.warnings.severity)[number];

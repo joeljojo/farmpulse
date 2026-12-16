@@ -5,7 +5,7 @@ import "server-only";
 import { roundToGrid } from "@/lib/advice/grid";
 import { loadBoundaries } from "@/lib/advice/boundaries";
 import { locate, subcountyCell } from "@/lib/advice/locate";
-import { adviceHref } from "@/lib/places/href";
+import { adviceHref, cropChoice } from "@/lib/places/href";
 import { locateQuerySchema, type SubcountyPoint } from "@/lib/schemas/geo";
 
 export type AreaView = {
@@ -39,14 +39,14 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 export async function resolveArea(
   countySlug: string,
   subcountySlug: string,
-  search: { lat?: string | string[]; lon?: string | string[] },
+  search: { lat?: string | string[]; lon?: string | string[]; crop?: string | string[]; stage?: string | string[] },
 ): Promise<Resolution> {
   const s = await findSubcounty(countySlug, subcountySlug);
   if (!s) return { kind: "notFound" };
 
   const toOwnCell = async (): Promise<Resolution> => {
     const cell = (await subcountyCell(s.pcode)) ?? { lat: roundToGrid(s.lat), lon: roundToGrid(s.lon) };
-    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, ...cell }) };
+    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, ...cell }, cropChoice(search)) };
   };
 
   const rawLat = first(search.lat);
@@ -61,7 +61,7 @@ export async function resolveArea(
   if (!loc || loc.county.slug !== countySlug) return toOwnCell();
 
   if (rawLat !== lat.toFixed(1) || rawLon !== lon.toFixed(1)) {
-    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, lat, lon }) };
+    return { kind: "redirect", href: adviceHref({ countySlug, subcountySlug, lat, lon }, cropChoice(search)) };
   }
   return {
     kind: "ok",

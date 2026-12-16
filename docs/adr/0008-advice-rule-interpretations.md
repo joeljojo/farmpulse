@@ -33,3 +33,18 @@ changing a threshold; all values live in `src/lib/advice/rules.config.ts`.
    at the whole 16-day forecast and only during a season. "Heavy rain" is ≥ 20 mm over two days in a row or ≥ 15 mm in
    one day. Fungal-disease risk needs 3 days (not necessarily in a row) with ≥ 10 hours of RH ≥ 85 % at 15–25 °C.
    Warnings are sorted by a fixed severity order in the config, then by the first day affected.
+10. **When this season's rain is not known** (ADR 0009), Plant cannot tell whether the rains have started: a forecast
+    10+ day dry spell is still Avoid; otherwise it gives Caution ("check that the soil is moist").
+
+## Display rules (no advice threshold)
+
+11. **Today's verdict** (mockup "Good day for field work and spraying") reuses the thresholds above: ≥ 15 mm of rain today
+    is Avoid, a rainy day (≥ 1 mm) is Caution, otherwise Good, with "and spraying" only if today still has a Good spray
+    window.
+12. **"Next 7 days vs last 7 days"** calls a change "Similar" under 5 mm of rain, 1 rainy day or 1 °C
+    (`rulesConfig.compare`). Changes are words with an arrow, in info blue (grey for "Similar"), never green or red,
+    because more rain or heat is not better in itself (spec 1.7).
+13. **Heavy days on the rain chart** use the same 15 mm as the rules (the mockup's legend said 10 mm), so the chart and
+    the advice agree (spec 2.9).
+14. **Season so far** compares the rain since the season start with the 25th–75th percentile of 1991–2020 by the same
+    day of the season: below, normal or above.

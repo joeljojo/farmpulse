@@ -35,6 +35,16 @@ describe("resolveArea", () => {
     });
   });
 
+  it("keeps the crop and stage on a redirect (FP-3.5)", async () => {
+    expect(
+      await resolveArea("kiambu", "gatundu-north", { lat: "-0.90", lon: "36.80", crop: "kale", stage: "harvest" }),
+    ).toEqual({ kind: "redirect", href: "/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8&crop=kale&stage=harvest" });
+    expect(await resolveArea("kiambu", "gatundu-north", { crop: "beans" })).toEqual({
+      kind: "redirect",
+      href: "/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8&crop=beans",
+    });
+  });
+
   it.each([
     ["missing", {}],
     ["invalid", { lat: "abc", lon: "36.8" }],

@@ -149,10 +149,7 @@
     "metaDescription": "Weather-based farm advice for {subcounty}, {county} County: when to plant, irrigate, spray and harvest.",
     "change": "Change location",
     "chip": "{subcounty} · {county} County",
-    "loading": "Loading your area…",
-    "comingTitle": "Advice for this area is on its way",
-    "comingBody": "The forecast, the Plant, Irrigate, Spray and Harvest advice and the warnings for this area will appear here.",
-    "shareHint": "This page link keeps your area: bookmark it or share it."
+    "loading": "Loading your area…"
   },
   "notFound": {
     "title": "We could not find that area",
@@ -223,7 +220,9 @@
       "kale": "Black rot and downy mildew spread in wet weather. Avoid watering over the leaves.",
       "potatoes": "Late blight is the main risk in cool, wet weather. Look for dark, wet patches on the leaves.",
       "any": "Wet, humid weather helps leaf diseases spread. Check your crops often."
-    }
+    },
+    "chipsLabel": "Crop",
+    "stageHint": "Stage applies to {crop}"
   },
   "advice": {
     "seasons": {
@@ -234,8 +233,9 @@
       "plant": {
         "outOfSeason": "It is between rainy seasons. Wait for the {season} to start before planting.",
         "notStarted": "The {season} have not started here yet. Wait for 20 mm over 3 days with no long dry spell after it.",
+        "seasonUnknown": "We cannot tell yet whether the {season} have started here. Check that the soil is moist before planting.",
         "drySpell": "A dry spell of {days} days is forecast. Seed planted now could dry out.",
-        "heavyRain": "Heavy rain ({mm} mm) is due on {day} and could wash out seed. Plant before it, or wait until after.",
+        "heavyRain": "Heavy rain ({mm} mm) is due {day} and could wash out seed. Plant before it, or wait until after.",
         "dryGap": "A dry gap of {days} days is forecast. Plant only if you can water the seedlings.",
         "soilDry": "The rains have started, but the soil is still dry. Wait for more rain before planting.",
         "soilUnknown": "The rains have started. We are still working out how wet the soil is here, so check it by hand first.",
@@ -250,7 +250,8 @@
         "good": "Best: {days}. Light wind and no rain for 24 hours.",
         "windy": "Only windy spells (15–20 km/h) in the next 3 days. If you must spray, use the calmest hours.",
         "showery": "Calm spells, but rain follows within a day and could wash the spray off.",
-        "avoid": "Too windy or too wet to spray in the next 3 days."
+        "avoid": "Too windy or too wet to spray in the next 3 days.",
+        "avoidDays": "Avoid {days}."
       },
       "harvest": {
         "good": "{run} dry days in a row are expected. A good time to dry grain.",
@@ -264,6 +265,12 @@
         "soilWet": "The soil is wet. Wait for it to drain so the fertiliser is not washed away.",
         "soilUnknown": "No rain is due in the next 48 hours. Check that the soil is moist before applying fertiliser.",
         "good": "The soil is moist and no rain is due in the next 48 hours: a good time to apply fertiliser."
+      },
+      "today": {
+        "heavyRain": "Heavy rain today ({mm} mm). Keep off wet fields and check drainage.",
+        "showers": "Showers today ({mm} mm). Plan field work around them.",
+        "fieldAndSpray": "Good day for field work and spraying.",
+        "fieldWork": "Dry today: good for field work, but not ideal for spraying."
       }
     },
     "warnings": {
@@ -292,6 +299,153 @@
         "title": "Fungal disease risk: {days} humid days this week.",
         "advice": "Scout the leaves, improve airflow, and ask an extension officer if you see spots."
       }
+    },
+    "today": {
+      "title": "Today · {date}",
+      "low": "Low {minC}° tonight",
+      "rainChance": "Rain chance",
+      "wind": "Wind",
+      "sunshine": "Sunshine",
+      "windValue": "{kmh} km/h",
+      "sunshineValue": "{hours} h",
+      "none": "–"
+    },
+    "jobs": {
+      "title": "Farm jobs this week · {crop}",
+      "range": "{from} – {to}",
+      "plant": "Plant",
+      "irrigate": "Irrigate",
+      "spray": "Spray",
+      "harvest": "Harvest & dry",
+      "fertilise": "Fertiliser"
+    },
+    "rain": {
+      "title": "Rain in the next 16 days",
+      "unit": "mm per day · the table view lists the chance of rain",
+      "rain": "Rain",
+      "heavy": "Heavy ({mm} mm or more)",
+      "total": "Total:",
+      "normal": "normal for these dates: {mm} mm",
+      "caption": "About {total} mm of rain is expected in the next 16 days.",
+      "captionNormal": "About {total} mm of rain is expected in the next 16 days, against a usual {normal} mm for these dates.",
+      "captionWettest": "The wettest day is {day}, with {mm} mm.",
+      "captionDry": "No rain is expected.",
+      "barLabel": "{day}: {mm} mm, {chance}% chance of rain",
+      "source": "Open-Meteo forecast for this ~11 km area",
+      "columns": {
+        "day": "Day",
+        "weather": "Weather",
+        "rain": "Rain (mm)",
+        "chance": "Chance of rain (%)"
+      }
+    },
+    "soil": {
+      "title": "Soil wetness",
+      "depth": "top 28 cm",
+      "dry": "Drier than usual for this area. Wait for rain before planting, or water seedlings.",
+      "moist": "Moist enough for planting and germination.",
+      "wet": "Wetter than usual for this area. Avoid working heavy, wet soil.",
+      "wetter": "It will get wetter by {day}.",
+      "drier": "It will get drier by {day}.",
+      "pending": "We are working out what is normal for this area. This takes a minute the first time; reload the page shortly.",
+      "unknown": "Soil wetness is not available for today.",
+      "source": "Open-Meteo, top 28 cm, compared with 1991–2020 at this spot",
+      "columns": {
+        "day": "Day",
+        "state": "Soil"
+      }
+    },
+    "compare": {
+      "title": "Next 7 days vs last 7 days",
+      "last": "Last 7 days",
+      "next": "Next 7 days",
+      "change": "Change",
+      "rows": {
+        "rainMm": "Rain",
+        "rainyDays": "Rainy days",
+        "maxC": "Hottest day",
+        "minC": "Coldest night"
+      },
+      "mm": "{v} mm",
+      "deg": "{v}°",
+      "changes": {
+        "rainMm": {
+          "up": "Wetter",
+          "down": "Drier",
+          "same": "Similar"
+        },
+        "rainyDays": {
+          "up": "More rain days",
+          "down": "Fewer rain days",
+          "same": "Similar"
+        },
+        "maxC": {
+          "up": "Hotter",
+          "down": "Cooler",
+          "same": "Similar"
+        },
+        "minC": {
+          "up": "Milder",
+          "down": "Colder",
+          "same": "Similar"
+        }
+      }
+    },
+    "season": {
+      "title": "Season so far",
+      "mm": "{mm} mm",
+      "status": {
+        "below": "Below normal",
+        "normal": "Normal",
+        "above": "Above normal"
+      },
+      "since": "{season} since {start}.",
+      "normalRange": "A normal year has {p25}–{p75} mm by now (middle half of the last 30 years).",
+      "pending": "We are working out the normal range for this area.",
+      "unknown": "Rain so far this season is not available right now.",
+      "started": "The rains started on {date}.",
+      "notStarted": "The rains have not started yet.",
+      "between": "Between seasons",
+      "nextUsual": "The {season} usually start around {date}.",
+      "nextStart": "The {season} season starts on {date}.",
+      "scale": {
+        "zero": "0",
+        "below": "Below normal",
+        "normal": "Normal",
+        "above": "Above",
+        "max": "{mm} mm"
+      },
+      "source": "Open-Meteo; normal range from 1991–2020 at this spot",
+      "columns": {
+        "what": "",
+        "mm": "Rain (mm)"
+      },
+      "rows": {
+        "soFar": "This season so far",
+        "p25": "Normal, low end",
+        "p50": "Normal, middle",
+        "p75": "Normal, high end"
+      }
     }
+  },
+  "dates": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "on": "on {day}",
+    "pair": "{a} and {b}",
+    "range": "{a} to {b}",
+    "list": "{items} and {last}"
+  },
+  "weatherCodes": {
+    "clear": "Sunny",
+    "partly": "Partly cloudy",
+    "cloudy": "Cloudy",
+    "fog": "Fog",
+    "drizzle": "Drizzle",
+    "rain": "Rain",
+    "heavyRain": "Heavy rain",
+    "showers": "Showers",
+    "thunder": "Thunderstorms",
+    "unknown": "No data"
   }
 }

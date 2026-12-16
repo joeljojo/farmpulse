@@ -82,6 +82,15 @@ with its sub-county ("Gatura · Gatanga, Murang'a County").
 The model's grid point differs from the cell (for -0.9, 36.8 it answers -0.879, 36.792); the cell stays the cache
 key. Hourly soil values are `null` for the last ~20 hours of day 16, so every forecast value may be `null`.
 
+## Open-Meteo forecast, past 92 days (this season's rain so far)
+
+| | |
+|---|---|
+| API | Same endpoint with `daily=precipitation_sum`, `past_days=92`, `forecast_days=1`, `timezone=Africa/Nairobi` (ADR 0009) |
+| Used for | The onset rule (Plant: "have the rains started?") and "Season so far" on the advice page; the season page in Phase 4 |
+| Caching | `recentRain/{cellId}` for 12 h; a copy up to 6 days old if Open-Meteo fails, merged with the bundle's own 7 past days |
+| Adapter | `recentRain()` in [src/lib/integrations/open-meteo.ts](../src/lib/integrations/open-meteo.ts); loader [src/lib/weather/recent-rain.ts](../src/lib/weather/recent-rain.ts) |
+
 ## Open-Meteo historical archive (1991–2020 normals)
 
 | | |

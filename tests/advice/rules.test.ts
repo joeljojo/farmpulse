@@ -23,14 +23,21 @@ const withDays = (changes: Record<number, number | null>) => {
 const dryRun = (from: number, length: number) =>
   Object.fromEntries(Array.from({ length }, (_, k) => [from + k, 0])) as Record<number, number>;
 
-const started = { key: "short", onsetDate: "2026-10-20" } as const;
+const started = { key: "short", onsetDate: "2026-10-20", onsetKnown: true } as const;
 
 describe("plant", () => {
   const base: PlantInput = { season: started, nextSeason: "long", soil: "moist", forecast: rainDays(showery()) };
 
   it.each<[string, Partial<PlantInput>, string, string]>([
     ["between seasons", { season: null }, "avoid", "plant.outOfSeason"],
-    ["season not started", { season: { key: "short", onsetDate: null } }, "avoid", "plant.notStarted"],
+    ["season not started", { season: { key: "short", onsetDate: null, onsetKnown: true } }, "avoid", "plant.notStarted"],
+    ["season rain not known", { season: { key: "short", onsetDate: null, onsetKnown: false } }, "caution", "plant.seasonUnknown"],
+    [
+      "a dry spell outranks unknown season rain",
+      { season: { key: "short", onsetDate: null, onsetKnown: false }, forecast: rainDays(withDays(dryRun(3, 10))) },
+      "avoid",
+      "plant.drySpell",
+    ],
     ["10-day dry spell", { forecast: rainDays(withDays(dryRun(3, 10))) }, "avoid", "plant.drySpell"],
     ["dry spell outranks heavy rain", { forecast: rainDays(withDays({ 0: 30, ...dryRun(3, 12) })) }, "avoid", "plant.drySpell"],
     ["9-day dry gap", { forecast: rainDays(withDays(dryRun(3, 9))) }, "caution", "plant.dryGap"],
@@ -187,7 +194,7 @@ describe("reason texts", () => {
   it("has a text for every reason key", async () => {
     const { strings } = await import("@/lib/strings");
     const keys = [
-      ...["outOfSeason", "notStarted", "drySpell", "heavyRain", "dryGap", "soilDry", "soilUnknown", "good"].map((k) => `plant.${k}`),
+      ...["outOfSeason", "notStarted", "seasonUnknown", "drySpell", "heavyRain", "dryGap", "soilDry", "soilUnknown", "good"].map((k) => `plant.${k}`),
       ...["notNeeded", "topUp", "irrigate"].map((k) => `irrigate.${k}`),
       ...["good", "windy", "showery", "avoid"].map((k) => `spray.${k}`),
       ...["good", "twoDry", "wet"].map((k) => `harvest.${k}`),

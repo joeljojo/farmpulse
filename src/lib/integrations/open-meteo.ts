@@ -208,4 +208,42 @@ export async function archive(cell: Cell, options: Omit<ForecastOptions, "now"> 
   };
 }
 
-export const openMeteo = { forecast, archive };
+// ---------------------------------------------------------------------------------------------------------------
+// Recent rain (FP-3.5, ADR 0009): daily rain for the last 92 days, enough to cover a whole season so far, from the
+// same forecast model as the WeatherBundle. Used for the onset rule and "rain this season so far".
+
+/** Open-Meteo's maximum, and a season's length (rules.config.ts). */
+export const RECENT_RAIN_PAST_DAYS = 92;
+
+const recentRainResponseSchema = z.object({
+  latitude: z.number(),
+  longitude: z.number(),
+  timezone: z.literal(TIMEZONE),
+  daily: columns(["precipitation_sum"] as const),
+});
+
+export type RecentRain = { days: { date: string; rainMm: number | null }[] };
+
+export function recentRainUrl({ lat, lon }: Cell, base = baseUrl()): string {
+  const params = new URLSearchParams({
+    latitude: lat.toFixed(1),
+    longitude: lon.toFixed(1),
+    daily: "precipitation_sum",
+    past_days: String(RECENT_RAIN_PAST_DAYS),
+    forecast_days: "1",
+    timezone: TIMEZONE,
+  });
+  return `${base}/v1/forecast?${params}`;
+}
+
+/** Daily rain for the last 92 days and today at one grid cell. 8 s timeout and 2 retries (spec 2.5). */
+export async function recentRain(cell: Cell, options: Omit<ForecastOptions, "now"> = {}): Promise<RecentRain> {
+  assertGridCell(cell);
+  const { baseUrl: base, timeoutMs = 8000, retries = 2, ...rest } = options;
+  const body = await fetchJson(recentRainUrl(cell, base), recentRainResponseSchema, { timeoutMs, retries, ...rest });
+  return {
+    days: body.daily.time.map((date, i) => ({ date, rainMm: round(body.daily.precipitation_sum[i], 1) })),
+  };
+}
+
+export const openMeteo = { forecast, archive, recentRain };

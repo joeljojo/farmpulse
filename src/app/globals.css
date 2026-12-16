@@ -54,6 +54,8 @@
 
   /* Extra roles from the mockup */
   --strong: var(--deep-leaf);
+  /* Text on --strong (mockup .cchip.on). */
+  --on-strong: #ffffff;
   --link: var(--deep-leaf);
   --accent-soft: #fdf3e3;
   --chip: #edf2e9;
@@ -127,6 +129,7 @@
   --sidebar-ring: var(--harvest-amber);
 
   --strong: #6fb58c;
+  --on-strong: #0f1a14;
   --link: #f0b350;
   --accent-soft: #2b2416;
   --chip: #1e2e25;
@@ -181,6 +184,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --color-strong: var(--strong);
+  --color-on-strong: var(--on-strong);
   --color-link: var(--link);
   --color-accent-soft: var(--accent-soft);
   --color-chip: var(--chip);

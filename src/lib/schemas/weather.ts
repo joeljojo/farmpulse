@@ -59,3 +59,9 @@ export type WeatherDay = z.infer<typeof weatherDaySchema>;
 export type WeatherHour = z.infer<typeof weatherHourSchema>;
 export type WeatherCurrent = z.infer<typeof weatherCurrentSchema>;
 export type WeatherBundle = z.infer<typeof weatherBundleSchema>;
+
+/** Daily rain for the last 92 days and today (ADR 0009), cached per cell as recentRain/{lat_lon}. */
+export const recentRainSchema = z.object({
+  days: z.array(z.object({ date: localDate, rainMm: value })).min(1),
+});
+export type RecentRainDays = z.infer<typeof recentRainSchema>;

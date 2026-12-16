@@ -7,6 +7,7 @@ import { getDb } from "./admin";
 /** Firestore collections used as caches (spec 2.7). */
 export const CACHE_COLLECTIONS = [
   "weatherCells",
+  "recentRain",
   "normals",
   "areaMaps",
   "markets",

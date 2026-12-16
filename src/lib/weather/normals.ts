@@ -160,3 +160,18 @@ export async function getNormals(id: string, overrides: Partial<NormalsDeps> = {
   return request;
 }
 
+
+/**
+ * Normals only if they are already in Firestore: the advice page never waits for the slow first computation.
+ * Returns null on a miss or a read error.
+ */
+export async function peekNormals(id: string, overrides: Partial<NormalsDeps> = {}): Promise<Normals | null> {
+  const deps = { ...defaultDeps, ...overrides };
+  if (!parseCellId(id)) return null;
+  try {
+    return await deps.read(id);
+  } catch (error) {
+    console.warn(`normals/${id}: cache read failed`, error instanceof Error ? error.message : error);
+    return null;
+  }
+}
