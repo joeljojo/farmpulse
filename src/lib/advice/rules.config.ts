@@ -40,6 +40,29 @@ export const rulesConfig = {
 
   /** Fertilise (shown in text). Avoid: ≥ 20 mm in the next 48 h. Good: Moist soil and no rain. Caution: otherwise. */
   fertilise: { hours: 48, heavyRainMm: 20 },
+
+  /**
+   * Warnings (spec 2.6). All look at the next 7 days except the dry spell, which uses the 16-day forecast and only
+   * applies during a season (ADR 0008 §9). Shown most severe first, in the order of `severity`.
+   */
+  warnings: {
+    days: 7,
+    /** ≥ 20 mm over two days in a row, or ≥ 15 mm in one day. */
+    heavyRain: { twoDayMm: 20, oneDayMm: 15 },
+    /** ≥ 10 dry days in a row in the forecast, during a season. */
+    drySpell: { days: 10, forecastDays: 16 },
+    /** Maximum ≥ 32 °C on 2 or more days. */
+    heat: { maxC: 32, minDays: 2 },
+    /** Minimum ≤ 6 °C (highlands). */
+    cold: { minC: 6 },
+    /** Gusts ≥ 50 km/h. */
+    strongWind: { gustKmh: 50 },
+    /** RH ≥ 85 % for ≥ 10 hours a day at 15–25 °C, on 3 days. */
+    fungal: { humidityPct: 85, minHours: 10, fromC: 15, toC: 25, minDays: 3 },
+    severity: ["heavyRain", "strongWind", "heat", "drySpell", "cold", "fungal"],
+  },
 } as const;
+
+export type WarningKey = (typeof rulesConfig.warnings.severity)[number];
 
 export type SeasonKey = keyof typeof rulesConfig.seasons;

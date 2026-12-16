@@ -265,6 +265,33 @@
         "soilUnknown": "No rain is due in the next 48 hours. Check that the soil is moist before applying fertiliser.",
         "good": "The soil is moist and no rain is due in the next 48 hours: a good time to apply fertiliser."
       }
+    },
+    "warnings": {
+      "label": "Warnings",
+      "heavyRain": {
+        "title": "Heavy rain likely {when} (about {mm} mm).",
+        "advice": "Clear drainage channels and don’t apply fertiliser before the rain."
+      },
+      "strongWind": {
+        "title": "Strong gusts up to {gustKmh} km/h {when}.",
+        "advice": "Stake tall crops and don’t spray."
+      },
+      "heat": {
+        "title": "Hot days ahead: up to {maxC}° on {days} days, {when}.",
+        "advice": "Irrigate early in the morning and shade nurseries."
+      },
+      "drySpell": {
+        "title": "A dry spell of {days} days is forecast {when}.",
+        "advice": "Mulch to keep the soil moist, delay planting and plan irrigation."
+      },
+      "cold": {
+        "title": "Cold nights: down to {minC}° {when}.",
+        "advice": "Protect seedlings overnight."
+      },
+      "fungal": {
+        "title": "Fungal disease risk: {days} humid days this week.",
+        "advice": "Scout the leaves, improve airflow, and ask an extension officer if you see spots."
+      }
     }
   }
 }
