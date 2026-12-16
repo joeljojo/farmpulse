@@ -145,6 +145,7 @@
   "nav": {
     "label": "Area pages",
     "mobileLabel": "Area pages",
+    "moreLabel": "More pages for this area",
     "advice": "Advice",
     "forecast": "Forecast",
     "season": "Season",
@@ -155,8 +156,11 @@
       "forecast": "Forecast",
       "season": "Season",
       "map": "Map",
-      "crops": "Crops"
-    }
+      "crops": "Crops",
+      "market": "Market"
+    },
+    "market": "Market prices",
+    "more": "More for this area"
   },
   "area": {
     "title": "Farm advice for {subcounty}",
@@ -696,5 +700,61 @@
       "gap": "Gap (mm)"
     },
     "source": "Open-Meteo forecast for this ~11 km area; crop factors FAO-56"
+  },
+  "market": {
+    "title": "Market prices",
+    "subtitleNearest": "Nearest market: {market} · {km} km away",
+    "subtitleChosen": "Market: {market} · {km} km away",
+    "subtitleNone": "Wholesale prices near {subcounty}",
+    "metaTitle": "Market prices near {subcounty}, {county} County",
+    "metaDescription": "Wholesale prices for maize, beans, tomatoes and potatoes at the market nearest {subcounty}, {county} County, with the change from last month.",
+    "change": "Change market",
+    "changeLabel": "Choose a market",
+    "nearestTag": "nearest",
+    "km": "{km} km",
+    "commodities": {
+      "maize": "Maize (dry)",
+      "beans": "Beans (rosecoco)",
+      "tomatoes": "Tomatoes",
+      "potatoes": "Potatoes (Irish)"
+    },
+    "bags": {
+      "maize": "90 kg bag",
+      "beans": "90 kg bag",
+      "tomatoes": "64 kg crate",
+      "potatoes": "50 kg bag"
+    },
+    "price": "KES {price}",
+    "priceMonth": "Price for {month}",
+    "up": "{pct}% higher than {month}",
+    "down": "{pct}% lower than {month}",
+    "same": "About the same as {month}",
+    "noChange": "No earlier price to compare with",
+    "noPrice": "No price in the last 12 months",
+    "sparkLabel": "Last 8 months",
+    "cardsTitle": "Prices at {market}, last 8 months",
+    "cardsCaption": "Each card shows the latest monthly price, the change from the previous month with a price, and the last 8 months. Gaps are months without a price.",
+    "cardsColumns": {
+      "commodity": "Commodity",
+      "month": "Month",
+      "price": "Price (KES)"
+    },
+    "compareTitle": "{commodity} price at {n} markets",
+    "compareUnit": "KES per kg",
+    "compareCaption": "{commodity} is cheapest in {cheapest} and dearest in {dearest}.",
+    "compareCaptionOne": "Only {market} has a recent {commodity} price.",
+    "compareMonths": "Each market shows its latest month.",
+    "compareYours": "your market",
+    "compareColumns": {
+      "market": "Market",
+      "month": "Month",
+      "bag": "Price per bag (KES)",
+      "kg": "Price per kg (KES)"
+    },
+    "note": "Source: WFP market monitoring via HDX. Wholesale prices, recorded monthly, so the latest month may be 4–6 weeks old.",
+    "source": "WFP market monitoring via HDX (wholesale, monthly)",
+    "unavailable": "Market prices are not available right now. Please try again later.",
+    "stale": "Showing prices saved {age}. Fresh prices could not be loaded.",
+    "noMarkets": "No wholesale market has published prices in the last 12 months."
   }
 }

@@ -126,3 +126,14 @@ What is computed, for each of the 30 years:
 
 Example, Gatundu North (-0.9, 36.8): long rains usually bring 254–403 mm and start around 24 March; short rains
 154–338 mm, starting around 22 October (no onset in 5 of 30 years); April has the most rainy days (about 23).
+
+## HDX HAPI food prices (market prices)
+
+| | |
+|---|---|
+| API | `GET https://hapi.humdata.org/api/v2/food-security-nutrition-poverty/food-prices-market-monitor?location_code=KEN&price_type=Wholesale&start_date={first month}-01&output_format=json&limit=10000&offset=0&app_identifier=…` |
+| Data | WFP market monitoring, monthly prices dated the 15th, in KES. Kenya's wholesale series come from 5 markets (Kangemi and Wakulima in Nairobi, Kibuye in Kisumu, Eldoret, Kathonzweni); two years are about 330 rows (~190 KB, under 2 s) |
+| Licence | WFP data on HDX; credited on the page ("Source: WFP market monitoring via HDX") |
+| Used for | The Market page (FP-5.1): maize, beans (rosecoco), tomatoes and Irish potatoes in their bags or crates; maize per kg across markets (ADR 0011) |
+| Caching | Firestore `markets/ken-wholesale`, the last 24 months for all wholesale markets; refreshed on the first visit after it is a day old (no cron); a copy up to 30 days old if HDX fails |
+| Adapter | `wholesalePrices()` in [src/lib/integrations/hdx.ts](../src/lib/integrations/hdx.ts): 20 s timeout, 1 retry, pages of 10,000; pads `HDX_APP_ID` to whole base64 blocks (ADR 0001 D3). Loader [src/lib/market/prices.ts](../src/lib/market/prices.ts) |

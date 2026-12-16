@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
-import { AreaBottomNav, AreaTabBar } from "@/components/area/area-nav";
+import { AreaBottomNav, AreaMoreLinks, AreaTabBar } from "@/components/area/area-nav";
 import { AppHeader } from "@/components/app-header";
 import { RememberArea } from "@/components/location-picker/last-area";
 import { findSubcounty, resolveArea, type AreaView } from "@/lib/places/area";
@@ -43,10 +43,11 @@ async function Header({ params }: { params: AreaParams }) {
   return <AppHeader area={s && { subcounty: s.name, county: s.county }} />;
 }
 
-async function Tabs({ tab, params, searchParams, bottom }: AreaPageProps & { tab: AreaTab; bottom?: boolean }) {
+async function Tabs({ tab, params, searchParams, place }: AreaPageProps & { tab: AreaTab; place: "top" | "bottom" | "more" }) {
   const { county, subcounty } = await params;
   const target = { county, subcounty, search: await searchParams };
-  return bottom ? <AreaBottomNav tab={tab} target={target} /> : <AreaTabBar tab={tab} target={target} />;
+  if (place === "more") return <AreaMoreLinks tab={tab} target={target} />;
+  return place === "bottom" ? <AreaBottomNav tab={tab} target={target} /> : <AreaTabBar tab={tab} target={target} />;
 }
 
 async function Subtitle({ tab, params, searchParams, subtitle }: AreaPageProps & Pick<FrameProps, "tab" | "subtitle">) {
@@ -97,7 +98,7 @@ export function AreaFrame({ tab, params, searchParams, title, subtitle, action, 
         <Header params={params} />
       </Suspense>
       <Suspense fallback={<AreaTabBar tab={tab} target={null} />}>
-        <Tabs tab={tab} params={params} searchParams={searchParams} />
+        <Tabs tab={tab} params={params} searchParams={searchParams} place="top" />
       </Suspense>
       <main className="mx-auto w-full max-w-[1280px] flex-1 px-3.5 pt-4 pb-24 md:px-7 min-[821px]:pt-6 min-[821px]:pb-12">
         <div className="mb-5 flex flex-wrap items-end gap-4">
@@ -116,9 +117,12 @@ export function AreaFrame({ tab, params, searchParams, title, subtitle, action, 
         <Suspense fallback={<p className="text-sm text-muted-foreground">{strings.weather.loading}</p>}>
           {children}
         </Suspense>
+        <Suspense fallback={null}>
+          <Tabs tab={tab} params={params} searchParams={searchParams} place="more" />
+        </Suspense>
       </main>
       <Suspense fallback={<AreaBottomNav tab={tab} target={null} />}>
-        <Tabs tab={tab} params={params} searchParams={searchParams} bottom />
+        <Tabs tab={tab} params={params} searchParams={searchParams} place="bottom" />
       </Suspense>
     </div>
   );

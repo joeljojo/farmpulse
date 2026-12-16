@@ -1,6 +1,6 @@
 // Area URLs across the tabs (FP-4.x): the tab bar keeps the area, the cell and the page choices.
 import { describe, expect, it } from "vitest";
-import { areaHref, mapChoice, pageChoice, tabHref } from "@/lib/places/href";
+import { areaHref, mapChoice, marketChoice, pageChoice, tabHref } from "@/lib/places/href";
 
 const AREA = { countySlug: "kiambu", subcountySlug: "gatundu-north", lat: -0.9, lon: 36.8 };
 
@@ -35,6 +35,18 @@ describe("tabHref", () => {
     expect(tabHref("map", "kiambu", "gatundu-north", {})).toBe("/map/kiambu/gatundu-north");
     expect(tabHref("map", "kiambu", "gatundu-north", { lat: "x", lon: "36.8", view: "grid" })).toBe(
       "/map/kiambu/gatundu-north?view=grid",
+    );
+  });
+});
+
+describe("marketChoice (FP-5.1)", () => {
+  it("keeps a WFP market code and drops anything else", () => {
+    expect(marketChoice({ market: "4626" })).toBe("4626");
+    expect(marketChoice({ market: "kangemi" })).toBeUndefined();
+    expect(areaHref("market", AREA, { market: "5671" })).toBe("/market/kiambu/gatundu-north?lat=-0.9&lon=36.8&market=5671");
+    expect(areaHref("market", AREA, { market: "1;drop" })).toBe("/market/kiambu/gatundu-north?lat=-0.9&lon=36.8");
+    expect(tabHref("advice", "kiambu", "gatundu-north", { lat: "-0.9", lon: "36.8", market: "5671" })).toBe(
+      "/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8&market=5671",
     );
   });
 });

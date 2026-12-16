@@ -1,6 +1,7 @@
-// The area tabs (mockup .tabbar and .bnav): a tab bar under the header on wide screens, a fixed bottom bar on phones.
+// The area tabs (mockup .tabbar and .bnav): a tab bar under the header on wide screens, a fixed bottom bar on phones
+// (five tabs; the rest are linked at the foot of the page there, ADR 0011 §5).
 // Links keep the area, the weather cell and the page choices (crop, stage, map period and view) from the URL.
-import { CalendarRange, CloudSunRain, Map as MapIcon, Sprout, Wheat, type LucideIcon } from "lucide-react";
+import { CalendarRange, CloudSunRain, Map as MapIcon, Sprout, Store, Wheat, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { AREA_TABS, tabHref, type AreaTab } from "@/lib/places/href";
@@ -14,7 +15,11 @@ const ICONS: Record<AreaTab, LucideIcon> = {
   season: CalendarRange,
   map: MapIcon,
   crops: Wheat,
+  market: Store,
 };
+
+/** The phone bar's tabs (mockup .bnav; Ask joins in FP-5.4). */
+export const BOTTOM_TABS: readonly AreaTab[] = ["advice", "forecast", "season", "map", "market"];
 
 type Search = Record<string, string | string[] | undefined>;
 /** Without the URL yet (the instant shell), the tabs show as plain labels. */
@@ -84,7 +89,7 @@ export function AreaBottomNav({ tab, target }: { tab: AreaTab; target: Target })
       aria-label={t.mobileLabel}
       className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-border bg-card pt-2 pb-3.5 min-[821px]:hidden"
     >
-      {AREA_TABS.map((k) => (
+      {BOTTOM_TABS.map((k) => (
         <Item
           key={k}
           tab={k}
@@ -98,6 +103,34 @@ export function AreaBottomNav({ tab, target }: { tab: AreaTab; target: Target })
           )}
         />
       ))}
+    </nav>
+  );
+}
+
+/** Phones only: links to the tabs the bottom bar leaves out (Area map, Crops). */
+export function AreaMoreLinks({ tab, target }: { tab: AreaTab; target: Target }) {
+  const others = AREA_TABS.filter((k) => !BOTTOM_TABS.includes(k));
+  if (!target) return null;
+  return (
+    <nav aria-label={t.moreLabel} className="mt-6 border-t border-border pt-4 min-[821px]:hidden">
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">{t.more}</p>
+      <ul className="flex flex-wrap gap-2">
+        {others.map((k) => (
+          <li key={k}>
+            <Item
+              tab={k}
+              active={k === tab}
+              target={target}
+              label={t[k]}
+              iconSize="size-4"
+              className={cn(
+                "flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-semibold",
+                k === tab ? "text-strong" : "text-foreground",
+              )}
+            />
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

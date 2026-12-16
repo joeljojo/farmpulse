@@ -1,10 +1,10 @@
 // Area page URLs (spec 2.3 step 4): /{tab}/{county}/{sub-county}?lat=&lon= with grid coordinates, plus the page's own
 // choices when they are not the defaults: crop and stage (advice, crops; FP-3.5) and the map's period and view
-// (FP-4.3). Browser-safe.
+// (FP-4.3), and the market chosen instead of the nearest (FP-5.1). Browser-safe.
 import { DEFAULT_CROP, DEFAULT_STAGE, isCropKey, isStageKey, type CropKey, type StageKey } from "@/lib/advice/crops";
 import { roundToGrid } from "@/lib/advice/grid";
 
-export const AREA_TABS = ["advice", "forecast", "season", "map", "crops"] as const;
+export const AREA_TABS = ["advice", "forecast", "season", "map", "crops", "market"] as const;
 export type AreaTab = (typeof AREA_TABS)[number];
 
 export const MAP_PERIODS = ["7", "16"] as const;
@@ -14,7 +14,7 @@ export type MapView = (typeof MAP_VIEWS)[number];
 
 export type AreaLink = { countySlug: string; subcountySlug: string; lat: number; lon: number };
 export type CropChoice = { crop?: CropKey; stage?: StageKey };
-export type PageChoice = CropChoice & { days?: MapPeriod; view?: MapView };
+export type PageChoice = CropChoice & { days?: MapPeriod; view?: MapView; market?: string };
 
 type Search = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -26,6 +26,7 @@ function setChoice(q: URLSearchParams, choice: PageChoice) {
   if (choice.stage && choice.stage !== DEFAULT_STAGE && choice.crop !== "any") q.set("stage", choice.stage);
   if (choice.days && choice.days !== "7") q.set("days", choice.days);
   if (choice.view && choice.view !== "map") q.set("view", choice.view);
+  if (choice.market && isMarketCode(choice.market)) q.set("market", choice.market);
 }
 
 export function areaHref(tab: AreaTab, { countySlug, subcountySlug, lat, lon }: AreaLink, choice: PageChoice = {}): string {
@@ -55,9 +56,18 @@ export function mapChoice(search: Search): { days: MapPeriod; view: MapView } {
   };
 }
 
+/** A WFP market code: digits only. */
+export const isMarketCode = (v: unknown): v is string => typeof v === "string" && /^\d{1,12}$/.test(v);
+
+/** The market chosen in the URL, if any. */
+export function marketChoice(search: Search): string | undefined {
+  const market = one(search.market);
+  return isMarketCode(market) ? market : undefined;
+}
+
 /** Every choice in the URL, to carry across a redirect or between tabs. */
 export function pageChoice(search: Search): PageChoice {
-  return { ...cropChoice(search), ...mapChoice(search) };
+  return { ...cropChoice(search), ...mapChoice(search), market: marketChoice(search) };
 }
 
 /**

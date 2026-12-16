@@ -52,7 +52,7 @@ Units returned: temperatures °C, rain and ET₀ mm, wind km/h, `sunshine_durati
 10. **A market list endpoint exists**, not mentioned in the spec: `GET /api/v2/metadata/wfp-market?location_code=KEN` lists 280
     markets, 279 with lat/lon. Use it for "nearest market by distance". The nearest to Gatundu is **Dandora (Nairobi), 28 km**,
     then Mathare 29 km and Nairobi 32 km. This satisfies FP-5.1's "Gatundu → Nairobi market" if read as "a Nairobi market".
-    The adapter should choose the nearest market **that has recent prices**.
+    The adapter should choose the nearest market **that has recent prices**. *(Superseded by ADR 0011 §1: Dandora has no prices since 2024; Gatundu gets Kangemi, Nairobi.)*
 11. **Data shape.** Fields: `market_code, market_name, admin1_name, admin2_name, commodity_name, commodity_category, unit,
     currency_code (KES), price_flag, price_type, price, lat, lon, reference_period_start/end`. Prices are monthly, dated the
     15th. The latest Kenya-wide month is **2026-11**. Nairobi has data from 2017.
