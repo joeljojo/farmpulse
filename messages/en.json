@@ -178,6 +178,16 @@
     "body": "The link may be mistyped or out of date. Choose your area again to get advice.",
     "action": "Choose your area"
   },
+  "offline": {
+    "shortName": "FarmPulse",
+    "title": "You are offline",
+    "body": "This page has not been saved on this device yet. Pages you have opened before still work without a connection.",
+    "lastArea": "Your last area",
+    "retry": "Try again",
+    "noticeSaved": "You are offline. This page was saved {time}. The weather may have changed since.",
+    "noticeLive": "You are offline.",
+    "noticeOnlyCached": "Only pages you have opened before will work until you are back online."
+  },
   "rateLimit": {
     "weather": "You have looked up the weather many times in the last hour. Please try again in {minutes} minutes.",
     "ask": "You have asked 5 questions today, the daily limit. Please ask again tomorrow.",

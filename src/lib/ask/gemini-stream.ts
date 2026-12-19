@@ -13,12 +13,14 @@ function mockFetch(): typeof fetch {
   const recorded = readFileSync(join(process.cwd(), "src/lib/integrations/__fixtures__/gemini/stream-beans.sse"));
   return async () => {
     let i = 0;
-    // About 10 chunks, 150 ms apart: slow enough that the browser sees them arrive one by one.
+    // About 10 chunks, 150 ms apart, with a 3 s pause after the first ("Hello"). On a busy test machine the page can
+    // stall for seconds; chunks that queue up meanwhile are read in one go and React shows only the final answer. The
+    // pause keeps the half-written answer on screen long enough for the e2e test to see the streaming state.
     const chunk = 400;
     const body = new ReadableStream<Uint8Array>({
       async pull(controller) {
         if (i >= recorded.length) return controller.close();
-        await new Promise((resolve) => setTimeout(resolve, 150));
+        await new Promise((resolve) => setTimeout(resolve, i === chunk ? 3000 : 150));
         controller.enqueue(new Uint8Array(recorded.subarray(i, i + chunk)));
         i += chunk;
       },

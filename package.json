@@ -16,7 +16,8 @@
     "test:emulator": "firebase emulators:exec --only firestore --project demo-farmpulse \"vitest run --project emulator\"",
     "emulators": "firebase emulators:start --only firestore --project demo-farmpulse",
     "geo:build": "node scripts/geo/build-boundaries.mjs",
-    "geo:map": "node scripts/geo/build-map-paths.mjs"
+    "geo:map": "node scripts/geo/build-map-paths.mjs",
+    "pwa:icons": "node scripts/pwa/build-icons.mjs"
   },
   "dependencies": {
     "@turf/boolean-point-in-polygon": "^7.5.1",
@@ -42,16 +43,19 @@
     "@axe-core/playwright": "^4.14.1",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.66.0",
+    "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "firebase": "^13.5.0",
     "firebase-tools": "^15.39.0",
     "mapshaper": "^0.8.23",
     "msw": "^2.15.0",
+    "serwist": "^9.6.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"
