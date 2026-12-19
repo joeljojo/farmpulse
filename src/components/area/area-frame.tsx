@@ -4,6 +4,7 @@
 // canonical URL of the same tab.
 import type { ReactNode } from "react";
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AreaBottomNav, AreaMoreLinks, AreaTabBar } from "@/components/area/area-nav";
 import { AppHeader } from "@/components/app-header";
@@ -120,6 +121,13 @@ export function AreaFrame({ tab, params, searchParams, title, subtitle, action, 
         <Suspense fallback={null}>
           <Tabs tab={tab} params={params} searchParams={searchParams} place="more" />
         </Suspense>
+        <p className="mt-8 text-sm text-muted-foreground">
+          <Link href="/about" className="text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+            {strings.about.link}
+          </Link>
+          {" · "}
+          {strings.about.guidance}
+        </p>
       </main>
       <Suspense fallback={<AreaBottomNav tab={tab} target={null} />}>
         <Tabs tab={tab} params={params} searchParams={searchParams} place="bottom" />

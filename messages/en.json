@@ -811,5 +811,84 @@
       "replaced": "**I can't give amounts for farm chemicals.** Read the product label, and ask a local agricultural extension officer or a registered agro-dealer for the right product and rate.",
       "blocked": "**I can't answer that one.** Please ask about farming or the weather in this area."
     }
+  },
+  "about": {
+    "title": "How FarmPulse works",
+    "metaDescription": "Where FarmPulse gets its data, the exact rules behind each piece of advice, and what it keeps about you.",
+    "lead": "FarmPulse turns the weather forecast for your area into plain advice. The rules are simple on purpose, so you can check them. Every number below is the one the app uses.",
+    "contents": "On this page",
+    "rules": {
+      "title": "The rules behind the advice",
+      "intro": "Each job gets Good, Caution or Avoid. The card says which value decided it. A dry day has less than {dryDayMm} mm of rain.",
+      "plant": {
+        "good": "The rainy season has started, the soil is moist or wet, and no dry spell of {drySpellDays}+ days is forecast in the next {forecastDays} days.",
+        "caution": "A dry gap of {dryGapDays}–{drySpellDaysMinus} days, dry soil, or a day with {heavyRainDayMm} mm or more within {heavyRainWithinDays} days.",
+        "avoid": "The season has not started, or a dry spell of {drySpellDays}+ days is forecast."
+      },
+      "onset": "The season starts on the first day with at least {minRainMm} mm over {windowDays} days, with no dry spell of {drySpellDays}+ days in the next {lookaheadDays} days. Long rains from March, short rains from October.",
+      "irrigate": {
+        "intro": "Over the next {days} days: the water your crop uses (reference evaporation ET₀ × crop factor Kc) against useful rain ({usefulPct}% of the rain on days with {usefulRainMinMm} mm or more).",
+        "good": "Useful rain covers what the crop uses: no irrigation needed.",
+        "caution": "Rain covers {topUpPct}–99%: top up the difference.",
+        "avoid": "Rain covers less than {topUpPct}%: irrigate the difference."
+      },
+      "spray": {
+        "intro": "Daylight hours ({fromHour}:00–{toHour}:00) in the next {days} days.",
+        "good": "Wind below {calmBelowKmh} km/h and no rain for the next {noRainHours} hours.",
+        "caution": "Only windy ({calmBelowKmh}–{windyUpToKmh} km/h) or showery windows.",
+        "avoid": "Wind above {windyUpToKmh} km/h, or rain within {rainSoonHours} hours, all the time."
+      },
+      "harvest": {
+        "intro": "Harvest and drying over the next {days} days.",
+        "good": "{goodDryRun} or more dry days in a row.",
+        "caution": "{cautionDryRun} dry days in a row.",
+        "avoid": "Fewer dry days in a row."
+      },
+      "fertilise": {
+        "intro": "Shown in words, over the next {hours} hours.",
+        "good": "Moist soil and no rain.",
+        "caution": "Any other case.",
+        "avoid": "{heavyRainMm} mm of rain or more."
+      },
+      "warnings": {
+        "title": "Warnings",
+        "intro": "For the next {days} days, most serious first.",
+        "heavyRain": "Heavy rain: {oneDayMm} mm or more in a day, or {twoDayMm} mm or more over two days.",
+        "strongWind": "Strong wind: gusts of {gustKmh} km/h or more.",
+        "heat": "Heat: {maxC}° or hotter on {minDays} or more days.",
+        "drySpell": "Dry spell: {days}+ dry days in a row in the {forecastDays}-day forecast, during a rainy season.",
+        "cold": "Cold: nights of {minC}° or colder.",
+        "fungal": "Fungal disease risk: humidity of {humidityPct}% or more for {minHours}+ hours a day at {fromC}–{toC}°, on {minDays} days."
+      },
+      "crops": {
+        "title": "Crop water factors (Kc)",
+        "intro": "How much water each crop uses compared with the reference grass, by growth stage. Values from FAO-56.",
+        "crop": "Crop"
+      }
+    },
+    "data": {
+      "title": "Where the data comes from",
+      "weather": "Weather forecast, past weather, soil moisture and the 1991–2020 normals: Open-Meteo (open-meteo.com), CC BY 4.0. The forecast covers a square of about 11 km and is refreshed every 3 hours.",
+      "places": "Place search for towns and villages: Open-Meteo geocoding (GeoNames), CC BY 4.0.",
+      "boundaries": "County and sub-county boundaries: IEBC via OCHA, published on HDX (data.humdata.org/dataset/cod-ab-ken), CC BY-IGO 3.0. Simplified.",
+      "prices": "Market prices: WFP market monitoring via HDX. Wholesale prices, recorded monthly.",
+      "ai": "Ask FarmPulse: Google Gemini, given this area's forecast and advice. Answers are AI-generated guidance; check product rates with your agro-dealer or an extension officer."
+    },
+    "privacy": {
+      "title": "What FarmPulse keeps",
+      "items": [
+        "No accounts and no sign-up.",
+        "Your location is rounded to about 10 km on your device before it is sent. Exact coordinates never leave your phone.",
+        "Your last area stays on your device.",
+        "Daily limits use scrambled codes of your network address and of a random ID on your device. The codes change every day and are deleted after a day; the address and the ID themselves are never stored.",
+        "Questions and answers are kept for 90 days, without your location, to improve FarmPulse."
+      ]
+    },
+    "offline": {
+      "title": "Without a connection",
+      "body": "Add FarmPulse to your home screen. Pages you have opened are saved for a week and open without a connection, with the time they were saved."
+    },
+    "guidance": "FarmPulse gives guidance only. Check with an extension officer before big decisions.",
+    "link": "How FarmPulse works"
   }
 }

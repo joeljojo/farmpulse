@@ -78,7 +78,12 @@ export default function Home() {
           </ul>
         </section>
       </main>
-      <footer className="px-4 py-6 text-center text-sm text-muted-foreground md:px-12">{t.footer}</footer>
+      <footer className="flex flex-col items-center gap-2 px-4 py-6 text-center text-sm text-muted-foreground md:px-12">
+        <Link href="/about" className="font-medium text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+          {strings.about.link}
+        </Link>
+        <p>{t.footer}</p>
+      </footer>
     </div>
   );
 }
