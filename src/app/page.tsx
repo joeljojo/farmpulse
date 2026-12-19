@@ -44,7 +44,7 @@ export default function Home() {
       <AppHeader plain />
       <main className="flex-1">
         <section className="mx-auto max-w-[820px] px-4 pt-8 pb-6 text-center md:px-6 md:pt-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-pill-ink">
             <CloudSunRain className="size-3.5" aria-hidden />
             {t.pill}
           </span>

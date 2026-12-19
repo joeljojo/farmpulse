@@ -19,7 +19,7 @@ export function AppHeader({ area, plain }: Props) {
         plain ? "bg-background" : "border-b border-border bg-card",
       )}
     >
-      <Link href="/" className="flex items-center gap-2 rounded-md font-bold text-strong focus-visible:outline-2 focus-visible:outline-ring">
+      <Link href="/" className="flex items-center gap-2 rounded-md font-bold text-brand-ink focus-visible:outline-2 focus-visible:outline-ring">
         <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
           <Leaf className="size-4.5" aria-hidden />
         </span>

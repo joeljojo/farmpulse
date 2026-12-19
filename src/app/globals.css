@@ -56,6 +56,10 @@
   --strong: var(--deep-leaf);
   /* Text on --strong (mockup .cchip.on). */
   --on-strong: #ffffff;
+  /* Brand name in the header (mockup .brand2: --strong; #fff in dark). */
+  --brand-ink: var(--deep-leaf);
+  /* Home "Free · no sign-up" pill text (mockup inline #8a5a12, 5.4 : 1 on --accent-soft). */
+  --pill-ink: #8a5a12;
   --link: var(--deep-leaf);
   --accent-soft: #fdf3e3;
   --chip: #edf2e9;
@@ -133,6 +137,9 @@
 
   --strong: #6fb58c;
   --on-strong: #0f1a14;
+  --brand-ink: #ffffff;
+  /* The mockup keeps #8a5a12 in dark (2.6 : 1 on #2b2416); Amber gives 8.3 : 1. */
+  --pill-ink: #f0b350;
   --link: #f0b350;
   --accent-soft: #2b2416;
   --chip: #1e2e25;
@@ -188,6 +195,8 @@
 
   --color-strong: var(--strong);
   --color-on-strong: var(--on-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-pill-ink: var(--pill-ink);
   --color-link: var(--link);
   --color-accent-soft: var(--accent-soft);
   --color-chip: var(--chip);
