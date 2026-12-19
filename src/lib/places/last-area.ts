@@ -1,16 +1,16 @@
 // The last area a visitor opened, kept in localStorage for the next visit (spec 2.3 step 4). Browser-only.
 // Holds only what the URL already shows: names, slugs and the 0.1° cell. Never exact coordinates.
-import { z } from "zod";
+import * as z from "zod/mini"; // zod/mini: read in the browser (FP-6.3)
 
 export const LAST_AREA_KEY = "fp-last-area";
 
 export const lastAreaSchema = z.object({
-  county: z.string().min(1).max(60),
-  countySlug: z.string().regex(/^[a-z0-9-]+$/),
-  subcounty: z.string().min(1).max(60),
-  subcountySlug: z.string().regex(/^[a-z0-9-]+$/),
-  lat: z.number().min(-5).max(6),
-  lon: z.number().min(33).max(43),
+  county: z.string().check(z.minLength(1), z.maxLength(60)),
+  countySlug: z.string().check(z.regex(/^[a-z0-9-]+$/)),
+  subcounty: z.string().check(z.minLength(1), z.maxLength(60)),
+  subcountySlug: z.string().check(z.regex(/^[a-z0-9-]+$/)),
+  lat: z.number().check(z.gte(-5), z.lte(6)),
+  lon: z.number().check(z.gte(33), z.lte(43)),
 });
 export type LastArea = z.infer<typeof lastAreaSchema>;
 

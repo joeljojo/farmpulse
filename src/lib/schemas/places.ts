@@ -1,15 +1,11 @@
-import { z } from "zod";
-
-// GET /api/places?q= (FP-1.3). Shared by the route handler and the search box.
+// GET /api/places?q= (FP-1.3). Shared by the route handler and the search box, so it uses zod/mini: the browser only
+// bundles the checks it needs (FP-6.3, ADR 0012).
+import * as z from "zod/mini";
 
 export const placesQuerySchema = z.object({
   q: z
     .string()
-    .trim()
-    .toLowerCase()
-    .min(2)
-    .max(60)
-    .regex(/^[\p{L}\p{N} '’.,-]+$/u),
+    .check(z.trim(), z.toLowerCase(), z.minLength(2), z.maxLength(60), z.regex(/^[\p{L}\p{N} '’.,-]+$/u)),
 });
 
 export const placeSchema = z.object({

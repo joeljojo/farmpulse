@@ -2,7 +2,7 @@
 
 // FP-1.3 search box: debounced, keyboard-friendly combobox (WAI-ARIA 1.2 combobox with listbox popup).
 import { MapPin, Search } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { cn } from "@/lib/utils";
 import { fill, strings } from "@/lib/strings";
 import { placesResponseSchema, type Place } from "@/lib/schemas/places";
@@ -12,7 +12,18 @@ const MIN_LENGTH = 2;
 
 type Status = "idle" | "loading" | "done" | "error";
 
-export function PlaceSearch({ onSelect, autoFocus }: { onSelect: (place: Place) => void; autoFocus?: boolean }) {
+export type PlaceSearchHandle = { focus: () => void };
+
+export function PlaceSearch({
+  onSelect,
+  autoFocus,
+  ref,
+}: {
+  onSelect: (place: Place) => void;
+  autoFocus?: boolean;
+  /** Lets the location picker move focus here when "Use my location" cannot be used (UAT-FP-02). */
+  ref?: Ref<PlaceSearchHandle>;
+}) {
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState("");
@@ -21,6 +32,7 @@ export function PlaceSearch({ onSelect, autoFocus }: { onSelect: (place: Place) 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus() }), []);
 
   const q = query.trim().toLowerCase();
 

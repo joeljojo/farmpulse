@@ -1,5 +1,6 @@
 // FP-1.4 "Done when": Playwright with mocked geolocation lands on the right area.
 import { expect, test } from "@playwright/test";
+import { expectNoAxeViolations } from "./axe";
 
 test.describe("use my location", () => {
   test.describe("permission granted", () => {
@@ -34,6 +35,7 @@ test.describe("use my location", () => {
       await page.getByRole("button", { name: "Use my location" }).click();
       await expect(page.getByRole("alert").filter({ hasText: "outside Kenya" })).toBeVisible();
       await expect(page).toHaveURL(/\/$/);
+      await expectNoAxeViolations(page);
     });
   });
 
@@ -50,8 +52,10 @@ test.describe("use my location", () => {
       await page.goto("/");
       await page.getByRole("button", { name: "Use my location" }).click();
       await expect(page.getByRole("alert").filter({ hasText: "Location is turned off for this site" })).toBeVisible();
-      await expect(page.getByRole("combobox", { name: "Search for your area" })).toBeEnabled();
+      // UAT-FP-02: the search box is focused, ready to type.
+      await expect(page.getByRole("combobox", { name: "Search for your area" })).toBeFocused();
       await expect(page.getByRole("button", { name: "Use my location" })).toBeEnabled();
+      await expectNoAxeViolations(page);
     });
   });
 });

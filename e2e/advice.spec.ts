@@ -1,5 +1,6 @@
 // FP-3.5 "Done when": the advice page as in the mockup, at 390 px and 1440 px (both Playwright projects).
 import { expect, test, type Page } from "@playwright/test";
+import { expectNoAxeViolations } from "./axe";
 
 const URL_GN = "/advice/kiambu/gatundu-north?lat=-0.9&lon=36.8";
 const STATUS = /^(Good|Caution|Avoid)$/;
@@ -83,4 +84,58 @@ test("nothing scrolls sideways", async ({ page }) => {
   await openAdvice(page);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+for (const theme of ["light", "dark"] as const) {
+  test(`passes axe (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("fp-theme", t), theme);
+    await openAdvice(page);
+    await expect(page.getByRole("heading", { name: "Farm jobs this week · maize" })).toBeVisible();
+    await expectNoAxeViolations(page);
+  });
+}
+
+// FP-6.3: with reduced motion, nothing animates (spinners included) and the charts draw at once.
+test("respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openAdvice(page);
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll("*")].filter((el) => {
+      const s = getComputedStyle(el);
+      const ms = (v: string) => Math.max(...v.split(",").map((x) => parseFloat(x) * (x.trim().endsWith("ms") ? 1 : 1000)));
+      return (s.animationName !== "none" && (ms(s.animationDuration) > 1 || s.animationIterationCount === "infinite")) || ms(s.transitionDuration) > 1;
+    }).length,
+  );
+  expect(moving).toBe(0);
+});
+
+// UAT-FP-18: keyboard only. Tab reaches every control on the page, and each one shows where the focus is.
+test("every control is reachable with Tab and shows visible focus", async ({ page }) => {
+  await openAdvice(page);
+  await expect(page.getByRole("heading", { name: "Farm jobs this week · maize" })).toBeVisible();
+  const controls = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, summary, [tabindex]")]
+      .filter((el) => el.tabIndex >= 0 && !el.hasAttribute("disabled") && el.getClientRects().length > 0)
+      .filter((el) => getComputedStyle(el).visibility !== "hidden").length,
+  );
+  const reached = new Set<string>();
+  const unmarked: string[] = [];
+  for (let i = 0; i < controls + 5; i++) {
+    await page.keyboard.press("Tab");
+    const info = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return null;
+      const s = getComputedStyle(el);
+      const visible = (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none";
+      const path: string[] = [];
+      for (let n: Element | null = el; n && n !== document.body; n = n.parentElement)
+        path.unshift(`${n.tagName}${n.parentElement ? `:${[...n.parentElement.children].indexOf(n)}` : ""}`);
+      return { key: path.join(">"), label: (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().slice(0, 40), visible };
+    });
+    if (!info) continue;
+    reached.add(info.key);
+    if (!info.visible) unmarked.push(info.label);
+  }
+  expect(unmarked, `no visible focus on: ${unmarked.join(", ")}`).toEqual([]);
+  expect(reached.size).toBeGreaterThanOrEqual(controls);
 });

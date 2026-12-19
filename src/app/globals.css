@@ -246,11 +246,15 @@
   }
 }
 
+/* Reduced motion (FP-6.3): no animations or transitions, and spinners stop instead of flickering (their text still
+   says what is happening). Charts set isAnimationActive={false}. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

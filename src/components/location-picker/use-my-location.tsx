@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { roundToGrid } from "@/lib/advice/grid";
 import { strings } from "@/lib/strings";
-import { locateResponseSchema, type LocatedArea } from "@/lib/schemas/geo";
+import { locateResponseSchema, type LocatedArea } from "@/lib/schemas/locate";
 
 type Problem = "denied" | "unavailable" | "timeout" | "unsupported" | "outside" | "failed";
 
@@ -24,14 +24,21 @@ function currentPosition(): Promise<GeolocationPosition> {
 
 export function UseMyLocation({
   onLocated,
+  onProblem,
   describedBy,
 }: {
   onLocated: (area: LocatedArea) => void;
+  /** Called when the location cannot be used (denied, unavailable, outside Kenya…), after the message shows. */
+  onProblem?: () => void;
   /** Id of the text that explains what happens to the location (shown before the browser asks). */
   describedBy?: string;
 }) {
   const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<Problem | null>(null);
+  const [problem, setShownProblem] = useState<Problem | null>(null);
+  const setProblem = (next: Problem | null) => {
+    setShownProblem(next);
+    if (next) onProblem?.();
+  };
 
   const run = async () => {
     setProblem(null);

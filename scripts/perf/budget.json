@@ -1,0 +1,7 @@
+{
+  "_comment": "FP-6.3 Lighthouse budget, mobile with Lighthouse's default simulated throttling (slow 4G, 4x CPU). LCP from the task; CLS and TBT are the Core Web Vitals 'good' limits.",
+  "lcpMs": 2500,
+  "cls": 0.1,
+  "tbtMs": 300,
+  "accessibility": 0.95
+}
