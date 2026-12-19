@@ -22,6 +22,10 @@ test("shows the 47 counties, the visitor's county and the extremes", async ({ pa
 
   await expect(page.getByRole("heading", { name: "Your area: Kiambu" })).toBeVisible();
   await expect(page.getByTestId("your-county")).toContainText(/\d+ mm/);
+  // UAT-FP-10: "wetter than N of 46".
+  await expect(page.getByTestId("your-county")).toContainText(
+    /Wetter than \d+ of the other 46 counties|Wetter than all 46 other counties|Not wetter than any other county/,
+  );
   await expect(page.getByTestId("wettest").getByRole("listitem")).toHaveCount(5);
   await expect(page.getByTestId("driest").getByRole("listitem")).toHaveCount(5);
   await expect(page.getByTestId("map-caption")).toContainText("Most rain is expected in");
